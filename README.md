@@ -21,4 +21,6 @@ The site is one page (`index.html`) hosted free on GitHub Pages at claimitkids.c
 
 - `index.html`: the whole website
 - `claim-it-video.mp4`, `video-poster.jpg`: the "Claim It!" video and its cover picture
+- `Parent-Verification-Slip.pdf` / `.docx`: the parent slip families can download (replace both if the slip changes)
+- `claimitkids-QR.png`: QR code to claimitkids.com
 - `CNAME`: tells GitHub Pages to use claimitkids.com
