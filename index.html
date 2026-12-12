@@ -54,6 +54,10 @@ video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;bor
 .bar{height:34px;border:4px solid #141414;background:#fff;margin:14px 0 8px;position:relative;overflow:hidden}
 .fill{height:100%;background:repeating-linear-gradient(45deg,var(--yel) 0 18px,#ffc400 18px 36px);border-right:4px solid #141414;width:0}
 .meter .num{font-family:Bangers,sans-serif;font-size:clamp(40px,7vw,64px);line-height:1;color:var(--blue);-webkit-text-stroke:2px #141414;paint-order:stroke fill}
+.share{display:flex;align-items:center;gap:28px;padding:24px 26px;background:#eaf7ff}
+.share img{width:170px;height:170px;flex:none;border:4px solid #141414;background:#fff;padding:6px;image-rendering:pixelated}
+.share p{margin:0;font-weight:700}
+@media (max-width:560px){.share{flex-direction:column;text-align:center}}
 footer{background:#141414;color:#f6ecd6;margin-top:30px}
 footer .wrap{padding-top:38px;padding-bottom:46px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px}
 footer h2{color:var(--yel);font-size:44px;margin-bottom:12px}
@@ -112,6 +116,17 @@ footer a{color:var(--yel)}
     <a class="go" id="go" href="https://trumpaccounts.gov/" target="_blank" rel="noopener" data-goatcounter-click="helped-go-claim" data-goatcounter-title="This helped us: go to trumpaccounts.gov">✓ This helped us! Take us to trumpaccounts.gov →</a>
     <div><a class="direct" href="https://trumpaccounts.gov/" target="_blank" rel="noopener" data-goatcounter-click="direct-go-claim" data-goatcounter-title="Direct link to trumpaccounts.gov">Or go directly to trumpaccounts.gov</a></div>
     <p class="time">Only a parent or guardian claims it, in the official Trump Accounts app.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="share">
+  <div class="panel share">
+    <img src="claimitkids-QR.png" alt="QR code that opens claimitkids.com" width="170" height="170">
+    <div>
+      <h2 id="share" style="margin-bottom:10px">Pass it on!</h2>
+      <p style="font-size:20px">Show this code to a friend. They scan it with a phone camera and land right here.</p>
+      <p style="margin-top:10px;font-size:22px;font-weight:900">claimitkids.com</p>
+    </div>
   </div>
 </section>
 
