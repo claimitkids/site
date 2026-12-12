@@ -65,8 +65,10 @@ video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;bor
 .qrbar div{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:16px;line-height:1.3}
 .qrbar .qt{font-family:Bangers,sans-serif;font-weight:400;font-size:32px;letter-spacing:1.2px;line-height:1}
 .qrbar .qu{font-weight:900;font-size:19px}
-.online{margin-top:16px}
-.online summary{cursor:pointer;font-weight:900;font-size:19px;text-decoration:underline}
+.online{margin-top:4px}
+.online summary{cursor:pointer;list-style:none}
+.online summary::-webkit-details-marker{display:none}
+.online[open] summary{background:#fff}
 .oform{display:grid;gap:14px;margin-top:16px;max-width:620px;text-align:left}
 .oform label{display:grid;gap:4px;font-weight:800}
 .oform input:not([type=radio]):not([type=checkbox]){font:inherit;font-weight:600;padding:10px 12px;border:3px solid #141414;border-radius:6px;background:#fff}
@@ -148,10 +150,9 @@ footer a{color:var(--yel)}
     <div class="ico" aria-hidden="true">📝</div>
     <div>
       <h2 id="slip" style="margin-bottom:10px">Parent slip</h2>
-      <p style="margin:0 0 14px;font-weight:700;font-size:19px">Did we help your family? Print the slip, tick Yes or No, sign it, and send it back to your child's school, or fill it in online. Please don't write your child's name on it.</p>
-      <a class="dl" href="Parent-Verification-Slip.pdf" download data-goatcounter-click="slip-download-pdf" data-goatcounter-title="Parent slip PDF download">⬇ Download the slip (PDF)</a>
+      <p style="margin:0 0 14px;font-weight:700;font-size:19px">Did we help your family? Parents, fill in the quick slip online, or print it and send it back to your child's school. Please don't write your child's name on it.</p>
       <details class="online">
-        <summary data-goatcounter-click="slip-online-open" data-goatcounter-title="Opened online parent slip">Parents: or fill it in online ✍️</summary>
+        <summary class="dl" data-goatcounter-click="slip-online-open" data-goatcounter-title="Opened online parent slip">✍️ Fill in the slip online</summary>
         <form action="https://formsubmit.co/contact@claimitkids.com" method="POST" class="oform" id="oform">
           <input type="hidden" name="_subject" value="Online parent slip – claimitkids.com">
           <input type="hidden" name="_template" value="table">
@@ -171,6 +172,7 @@ footer a{color:var(--yel)}
           <button type="submit" class="dl" data-goatcounter-click="slip-online-submit" data-goatcounter-title="Submitted online parent slip">Send my slip ✓</button>
         </form>
       </details>
+      <div><a class="direct" href="Parent-Verification-Slip.pdf" download data-goatcounter-click="slip-download-pdf" data-goatcounter-title="Parent slip PDF download">⬇ Or download the slip to print (PDF)</a></div>
     </div>
   </div>
 </section>
