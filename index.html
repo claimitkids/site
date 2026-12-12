@@ -54,7 +54,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;bor
 .bar{height:34px;border:4px solid #141414;background:#fff;margin:14px 0 8px;position:relative;overflow:hidden}
 .fill{height:100%;background:repeating-linear-gradient(45deg,var(--yel) 0 18px,#ffc400 18px 36px);border-right:4px solid #141414;width:0}
 .meter .num{font-family:Bangers,sans-serif;font-size:clamp(40px,7vw,64px);line-height:1;color:var(--blue);-webkit-text-stroke:2px #141414;paint-order:stroke fill}
-.slipbox{display:flex;align-items:center;gap:24px;padding:24px 26px;background:#fff}
+.slipbox{display:flex;align-items:flex-start;gap:24px;padding:24px 26px;background:#fff}
 .slipbox .dl{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 20px;border:4px solid #141414;box-shadow:5px 5px 0 #141414;background:var(--yel);color:#141414;font-family:Bangers,sans-serif;font-size:26px;letter-spacing:1.2px;text-decoration:none}
 .slipbox .dl:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #141414}
 .slipbox .ico{font-size:64px;line-height:1;flex:none}
@@ -65,6 +65,17 @@ video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;bor
 .qrbar div{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:16px;line-height:1.3}
 .qrbar .qt{font-family:Bangers,sans-serif;font-weight:400;font-size:32px;letter-spacing:1.2px;line-height:1}
 .qrbar .qu{font-weight:900;font-size:19px}
+.online{margin-top:16px}
+.online summary{cursor:pointer;font-weight:900;font-size:19px;text-decoration:underline}
+.oform{display:grid;gap:14px;margin-top:16px;max-width:620px;text-align:left}
+.oform label{display:grid;gap:4px;font-weight:800}
+.oform input:not([type=radio]):not([type=checkbox]){font:inherit;font-weight:600;padding:10px 12px;border:3px solid #141414;border-radius:6px;background:#fff}
+.oform .tick{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.oform .tick input,.yn2 input{width:22px;height:22px;accent-color:#141414;flex:none}
+.yn2{border:0;border-bottom:2px dashed #bbb;margin:0;padding:0 0 10px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.yn2 legend{padding:0 0 6px;font-weight:600;font-size:17px}
+.yn2 label{display:flex!important;align-items:center;gap:6px;font-weight:900}
+.warn{margin:0;color:#c1121f;font-weight:900}
 footer{background:#141414;color:#f6ecd6;margin-top:30px}
 footer .wrap{padding-top:38px;padding-bottom:46px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px}
 footer h2{color:var(--yel);font-size:44px;margin-bottom:12px}
@@ -137,9 +148,29 @@ footer a{color:var(--yel)}
     <div class="ico" aria-hidden="true">📝</div>
     <div>
       <h2 id="slip" style="margin-bottom:10px">Parent slip</h2>
-      <p style="margin:0 0 14px;font-weight:700;font-size:19px">Did we help your family? Print the slip, tick Yes or No, sign it, and send it back to your child's school. Please don't write your child's name on it.</p>
+      <p style="margin:0 0 14px;font-weight:700;font-size:19px">Did we help your family? Print the slip, tick Yes or No, sign it, and send it back to your child's school, or fill it in online. Please don't write your child's name on it.</p>
       <a class="dl" href="Parent-Verification-Slip.pdf" download data-goatcounter-click="slip-download-pdf" data-goatcounter-title="Parent slip PDF download">⬇ Download the slip (PDF)</a>
-      <div><a class="direct" href="Parent-Verification-Slip.docx" download data-goatcounter-click="slip-download-word" data-goatcounter-title="Parent slip Word download">Or get the Word version</a></div>
+      <details class="online">
+        <summary data-goatcounter-click="slip-online-open" data-goatcounter-title="Opened online parent slip">Parents: or fill it in online ✍️</summary>
+        <form action="https://formsubmit.co/contact@claimitkids.com" method="POST" class="oform" id="oform">
+          <input type="hidden" name="_subject" value="Online parent slip – claimitkids.com">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://claimitkids.com/thanks.html">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <p class="warn">Please do not write your child's name or any account or Social Security numbers.</p>
+          <label>Student's school<input name="School" required maxlength="80" autocomplete="off"></label>
+      <fieldset class="yn2"><legend>1. Did your child share the <b>Trump Account information</b> with your family?</legend><label><input type="radio" name="Q1" value="Yes" required> Yes</label><label><input type="radio" name="Q1" value="No"> No</label></fieldset>
+      <fieldset class="yn2"><legend>2. Have you claimed your child's Trump Account, <b>with help from the link your child shared</b>?</legend><label><input type="radio" name="Q2" value="Yes" required> Yes</label><label><input type="radio" name="Q2" value="No"> No</label></fieldset>
+      <fieldset class="yn2"><legend>3. Did Dave and Diya Raman's financial literacy outreach help you <b>claim your child's account</b>?</legend><label><input type="radio" name="Q3" value="Yes" required> Yes</label><label><input type="radio" name="Q3" value="No"> No</label></fieldset>
+          <label>Parent name<input name="Parent name" required maxlength="80" autocomplete="name"></label>
+          <label>Phone<input name="Phone" type="tel" required maxlength="20" autocomplete="tel"></label>
+          <label>Signature (type your full name)<input name="Signature (typed)" required maxlength="80"></label>
+          <input type="hidden" name="Date" id="odate">
+          <label class="tick"><input type="checkbox" name="I am the parent or guardian" value="Yes" required> I am this student's parent or guardian, and my answers are true.</label>
+          <p class="fine" style="margin:4px 0 0"><b>Privacy:</b> your name and phone number go only to our project email, contact@claimitkids.com, through the free form service FormSubmit. Only our adult advisor reads them, only to confirm the slip is real. They are never published or shared, and they are deleted at the end of the school year. Only combined totals are published. No information about your child is collected.</p>
+          <button type="submit" class="dl" data-goatcounter-click="slip-online-submit" data-goatcounter-title="Submitted online parent slip">Send my slip ✓</button>
+        </form>
+      </details>
     </div>
   </div>
 </section>
@@ -182,5 +213,6 @@ const GOAL = 1000;
   document.getElementById('bar').setAttribute('aria-label', fmt(FAMILIES_CLAIMED) + ' of ' + fmt(GOAL) + ' families');
 })();
 </script>
+<script>try{document.getElementById('odate').value=new Date().toLocaleDateString('en-US');}catch(e){}</script>
 </body>
 </html>

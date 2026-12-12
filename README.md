@@ -21,6 +21,7 @@ The site is one page (`index.html`) hosted free on GitHub Pages at claimitkids.c
 
 - `index.html`: the whole website
 - `claim-it-video.mp4`, `video-poster.jpg`: the "Claim It!" video and its cover picture
-- `Parent-Verification-Slip.pdf` / `.docx`: the parent slip families can download (replace both if the slip changes)
+- `Parent-Verification-Slip.pdf`: the printable parent slip
+- Online slip: the form in `index.html` sends to contact@claimitkids.com through FormSubmit; `thanks.html` is shown after sending. Keep its questions the same as the PDF. Online slips are counted in the same combined total; delete them at the end of the school year.
 - `claimitkids-QR.png`: QR code to claimitkids.com
 - `CNAME`: tells GitHub Pages to use claimitkids.com
