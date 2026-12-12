@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You have a Trump Account! · By the Kids, For the Kids</title>
+<meta name="description" content="A student project by Dave and Diya Raman. Most kids already have a Trump Account. Ask your parent to claim it at trumpaccounts.gov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<!--
+  VISIT + TAP COUNTER (privacy-friendly, no cookies, no names).
+  When the site is published, create a free GoatCounter site and replace YOURCODE below, then remove these comment marks.
+  <script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  Taps on the main button are counted as "helped-go-claim"; taps on the plain link as "direct-go-claim".
+-->
+<style>
+:root{--paper:#fdf0d2;--dot:rgba(240,170,60,.28);--ink:#141414;--yel:#ffd23f;--pink:#ff5d8f;--blue:#3a86ff;--green:#2bb673;--soft:#4a4338}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 2.5px,transparent 3px);background-size:22px 22px;color:var(--ink);font:19px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding-left:22px;padding-right:22px}
+section{padding:46px 0}
+h1,h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1.5px;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,11vw,112px);color:var(--yel);-webkit-text-stroke:3px #141414;paint-order:stroke fill;text-shadow:6px 6px 0 #141414;transform:rotate(-2deg)}
+h2{font-size:clamp(38px,6vw,56px);margin-bottom:22px}
+.tag{display:inline-block;background:var(--yel);border:4px solid #141414;box-shadow:5px 5px 0 #141414;font-family:Bangers,sans-serif;letter-spacing:1.5px;font-size:20px;padding:3px 12px;transform:rotate(-2deg)}
+.panel{background:#fff;border:5px solid #141414;box-shadow:9px 9px 0 #141414}
+.big{font-size:clamp(22px,3vw,27px);font-weight:800;line-height:1.3;max-width:24ch;margin:22px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center;padding-top:34px}
+.garden{display:block;width:100%;height:auto}
+.gpanel{transform:rotate(1.5deg)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{padding:22px 22px 24px}
+.card:nth-child(1){transform:rotate(-1deg)}.card:nth-child(3){transform:rotate(1deg)}
+.emoji{font-size:54px;line-height:1}
+.card h3{font-family:Bangers,sans-serif;font-weight:400;font-size:38px;letter-spacing:1px;margin:8px 0 4px;color:var(--pink);-webkit-text-stroke:1.5px #141414;paint-order:stroke fill}
+.card p{margin:0;font-weight:700}
+.fine{font-size:15px;color:var(--soft);margin:18px 0 0}
+.watch{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px;align-items:center}
+video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border:5px solid #141414;box-shadow:9px 9px 0 #141414}
+.ask{padding:30px 28px;background:#fff8dc}
+.bubble{position:relative;background:#fff;border:4px solid #141414;border-radius:30px;padding:18px 24px;font-family:"Patrick Hand",cursive;font-size:clamp(24px,3.2vw,30px);line-height:1.25;max-width:640px}
+.bubble::after{content:"";position:absolute;left:46px;bottom:-26px;border:13px solid transparent;border-top-color:#141414}
+.bubble::before{content:"";position:absolute;left:49px;bottom:-18px;border:10px solid transparent;border-top-color:#fff;z-index:1}
+.sib{font-weight:900;font-size:22px;margin:38px 0 22px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:640px;min-height:76px;padding:14px 20px;border:5px solid #141414;box-shadow:7px 7px 0 #141414;background:var(--green);color:#fff;font-family:Bangers,sans-serif;font-size:clamp(26px,4vw,36px);letter-spacing:1.5px;text-decoration:none;text-align:center;line-height:1.05;-webkit-text-stroke:1px #141414;paint-order:stroke fill;transition:transform .12s, box-shadow .12s}
+.go:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #141414}
+.go:active{transform:translate(4px,4px);box-shadow:3px 3px 0 #141414}
+.go:focus-visible,a:focus-visible{outline:4px solid var(--blue);outline-offset:4px}
+.direct{display:inline-block;margin-top:14px;font-weight:700;color:var(--ink)}
+.time{font-weight:800;margin:14px 0 0}
+.meter{padding:24px 26px}
+.bar{height:34px;border:4px solid #141414;background:#fff;margin:14px 0 8px;position:relative;overflow:hidden}
+.fill{height:100%;background:repeating-linear-gradient(45deg,var(--yel) 0 18px,#ffc400 18px 36px);border-right:4px solid #141414;width:0}
+.meter .num{font-family:Bangers,sans-serif;font-size:clamp(40px,7vw,64px);line-height:1;color:var(--blue);-webkit-text-stroke:2px #141414;paint-order:stroke fill}
+footer{background:#141414;color:#f6ecd6;margin-top:30px}
+footer .wrap{padding-top:38px;padding-bottom:46px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px}
+footer h2{color:var(--yel);font-size:44px;margin-bottom:12px}
+footer p{margin:0 0 10px}
+footer a{color:var(--yel)}
+.safe{border:3px solid var(--yel);padding:14px 16px;font-weight:700}
+@media(max-width:760px){
+  body{font-size:18px}
+  section{padding:34px 0}
+  .hero,.watch,footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:minmax(0,1fr);gap:20px}
+  .watch video{max-width:340px;margin:0 auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap" style="padding-top:22px">
+  <span class="tag">Trump Account Awareness Project · By the Kids, For the Kids</span>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>You have a Trump Account!</h1>
+    <p class="big">It's money that grows for you. A parent just has to claim it.</p>
+  </div>
+  <div class="panel gpanel"><svg class="garden" viewBox="0 0 900 440" role="img" aria-labelledby="gT" xmlns="http://www.w3.org/2000/svg"><title id="gT">Money garden: coin plants grow taller over time</title><rect x="0" y="0" width="900" height="440" fill="#dff4ff" stroke="#141414" stroke-width="6"/><circle cx="800" cy="80" r="46" fill="#ffd23f" stroke="#141414" stroke-width="5"/><path d="M800 80 L880 80" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><path d="M800 80 L857 137" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><path d="M800 80 L800 160" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><path d="M800 80 L743 137" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><path d="M800 80 L720 80" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><path d="M800 80 L743 23" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><path d="M800 80 L800 0" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><path d="M800 80 L857 23" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><path d="M0 330 Q450 300 900 330 L900 440 L0 440 Z" fill="#8b5a2b" stroke="#141414" stroke-width="5"/><path d="M0 330 Q450 300 900 330" fill="none" stroke="#2bb673" stroke-width="12"/><path d="M150 330 Q144 310.0 150 290" fill="none" stroke="#2bb673" stroke-width="9" stroke-linecap="round"/><circle cx="150" cy="284" r="22" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="150" y="292" text-anchor="middle" font-family="Bangers,Impact" font-size="24" fill="#141414">$</text><path d="M330 330 Q324 275.0 330 220" fill="none" stroke="#2bb673" stroke-width="9" stroke-linecap="round"/><path d="M330 292.1666666666667 Q346 280.1666666666667 356 284.1666666666667" fill="none" stroke="#2bb673" stroke-width="6" stroke-linecap="round"/><circle cx="364" cy="284.1666666666667" r="17" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="364" y="291.1666666666667" text-anchor="middle" font-family="Bangers,Impact" font-size="20" fill="#141414">$</text><path d="M330 246.33333333333331 Q314 234.33333333333331 304 238.33333333333331" fill="none" stroke="#2bb673" stroke-width="6" stroke-linecap="round"/><circle cx="296" cy="238.33333333333331" r="17" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="296" y="245.33333333333331" text-anchor="middle" font-family="Bangers,Impact" font-size="20" fill="#141414">$</text><circle cx="330" cy="214" r="22" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="330" y="222" text-anchor="middle" font-family="Bangers,Impact" font-size="24" fill="#141414">$</text><path d="M510 330 Q504 240.0 510 150" fill="none" stroke="#2bb673" stroke-width="9" stroke-linecap="round"/><path d="M510 285.05882352941177 Q526 273.05882352941177 536 277.05882352941177" fill="none" stroke="#2bb673" stroke-width="6" stroke-linecap="round"/><circle cx="544" cy="277.05882352941177" r="17" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="544" y="284.05882352941177" text-anchor="middle" font-family="Bangers,Impact" font-size="20" fill="#141414">$</text><path d="M510 232.11764705882354 Q494 220.11764705882354 484 224.11764705882354" fill="none" stroke="#2bb673" stroke-width="6" stroke-linecap="round"/><circle cx="476" cy="224.11764705882354" r="17" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="476" y="231.11764705882354" text-anchor="middle" font-family="Bangers,Impact" font-size="20" fill="#141414">$</text><path d="M510 179.1764705882353 Q526 167.1764705882353 536 171.1764705882353" fill="none" stroke="#2bb673" stroke-width="6" stroke-linecap="round"/><circle cx="544" cy="171.1764705882353" r="17" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="544" y="178.1764705882353" text-anchor="middle" font-family="Bangers,Impact" font-size="20" fill="#141414">$</text><circle cx="510" cy="144" r="22" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="510" y="152" text-anchor="middle" font-family="Bangers,Impact" font-size="24" fill="#141414">$</text><path d="M690 330 Q684 205.0 690 80" fill="none" stroke="#2bb673" stroke-width="9" stroke-linecap="round"/><path d="M690 291.7037037037037 Q706 279.7037037037037 716 283.7037037037037" fill="none" stroke="#2bb673" stroke-width="6" stroke-linecap="round"/><circle cx="724" cy="283.7037037037037" r="17" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="724" y="290.7037037037037" text-anchor="middle" font-family="Bangers,Impact" font-size="20" fill="#141414">$</text><path d="M690 245.40740740740742 Q674 233.40740740740742 664 237.40740740740742" fill="none" stroke="#2bb673" stroke-width="6" stroke-linecap="round"/><circle cx="656" cy="237.40740740740742" r="17" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="656" y="244.40740740740742" text-anchor="middle" font-family="Bangers,Impact" font-size="20" fill="#141414">$</text><path d="M690 199.11111111111111 Q706 187.11111111111111 716 191.11111111111111" fill="none" stroke="#2bb673" stroke-width="6" stroke-linecap="round"/><circle cx="724" cy="191.11111111111111" r="17" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="724" y="198.11111111111111" text-anchor="middle" font-family="Bangers,Impact" font-size="20" fill="#141414">$</text><path d="M690 152.81481481481484 Q674 140.81481481481484 664 144.81481481481484" fill="none" stroke="#2bb673" stroke-width="6" stroke-linecap="round"/><circle cx="656" cy="144.81481481481484" r="17" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="656" y="151.81481481481484" text-anchor="middle" font-family="Bangers,Impact" font-size="20" fill="#141414">$</text><path d="M690 106.51851851851853 Q706 94.51851851851853 716 98.51851851851853" fill="none" stroke="#2bb673" stroke-width="6" stroke-linecap="round"/><circle cx="724" cy="98.51851851851853" r="17" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="724" y="105.51851851851853" text-anchor="middle" font-family="Bangers,Impact" font-size="20" fill="#141414">$</text><circle cx="690" cy="74" r="22" fill="#ffd23f" stroke="#141414" stroke-width="4"/><text x="690" y="82" text-anchor="middle" font-family="Bangers,Impact" font-size="24" fill="#141414">$</text><g transform="translate(40,150) rotate(-12)"><path d="M0 40 L70 40 L80 100 L-10 100 Z" fill="#3a86ff" stroke="#141414" stroke-width="5"/><path d="M80 55 L130 20" stroke="#141414" stroke-width="10" stroke-linecap="round"/><path d="M80 55 L130 20" stroke="#3a86ff" stroke-width="5" stroke-linecap="round"/><path d="M10 40 Q35 5 60 40" fill="none" stroke="#141414" stroke-width="6"/><text x="35" y="82" text-anchor="middle" font-family="Bangers,Impact" font-size="22" fill="#fff">$20/mo</text></g><g font-family="Bangers,Impact" font-size="30" fill="#fff" stroke="#141414" stroke-width="5" paint-order="stroke fill" text-anchor="middle"><text x="150" y="400">PLANT</text><text x="330" y="400">WATER</text><text x="510" y="400">GROW</text><text x="690" y="400">HARVEST</text></g><g font-family="Nunito" font-weight="900" font-size="18" fill="#fff" text-anchor="middle"><text x="150" y="425">Claim it</text><text x="330" y="425">Add a little</text><text x="510" y="425">Wait years</text><text x="690" y="425">At 18 and beyond</text></g></svg></div>
+</section>
+
+<section class="wrap" aria-labelledby="what">
+  <h2 id="what">What could be in it?</h2>
+  <div class="cards">
+    <div class="panel card"><div class="emoji" aria-hidden="true">🎁</div><h3>Gifts</h3><p>Your account may get gifts, like shares of real companies. Babies may get $1,000!</p></div>
+    <div class="panel card"><div class="emoji" aria-hidden="true">🌱</div><h3>It grows</h3><p>The money is invested, so it can grow while you grow up.</p></div>
+    <div class="panel card"><div class="emoji" aria-hidden="true">🔒</div><h3>Yours at 18</h3><p>Nobody can spend it before you turn 18. It waits for you.</p></div>
+  </div>
+  <p class="fine">Gifts change over time and depend on your age. Updated December 2026.</p>
+</section>
+
+<section class="wrap watch" aria-labelledby="watch">
+  <video controls playsinline preload="none" poster="video-poster.jpg" src="claim-it-video.mp4" aria-label="Claim It! video, 2 and a half minutes"></video>
+  <div>
+    <h2 id="watch">Watch Leo and Maya</h2>
+    <p class="big" style="margin-top:0">See how their mom claims their accounts in 10 easy steps.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="ask">
+  <div class="panel ask">
+    <h2 id="ask">Ask your parent!</h2>
+    <p style="margin:0 0 14px;font-weight:800">Read this out loud:</p>
+    <div class="bubble">"Mom, Dad, can you claim my Trump Account? It's free and takes about 10 minutes at trumpaccounts.gov."</div>
+    <p class="sib">👶 Have little brothers or sisters? Ask for theirs too!</p>
+    <a class="go" id="go" href="https://trumpaccounts.gov/" target="_blank" rel="noopener" data-goatcounter-click="helped-go-claim" data-goatcounter-title="This helped us: go to trumpaccounts.gov">✓ This helped us! Take us to trumpaccounts.gov →</a>
+    <div><a class="direct" href="https://trumpaccounts.gov/" target="_blank" rel="noopener" data-goatcounter-click="direct-go-claim" data-goatcounter-title="Direct link to trumpaccounts.gov">Or go directly to trumpaccounts.gov</a></div>
+    <p class="time">Only a parent or guardian claims it, in the official Trump Accounts app.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="together">
+  <div class="panel meter">
+    <h2 id="together" style="margin-bottom:6px">Together so far</h2>
+    <div><span class="num" id="famNum">0</span> <span style="font-weight:800;font-size:22px">families claimed with our help</span></div>
+    <div class="bar" role="img" id="bar" aria-label="Progress toward our goal"><div class="fill" id="fill"></div></div>
+    <p style="margin:0;font-weight:700">Our goal: <span id="goalNum">1,000</span> families. Counted from signed parent slips at participating schools.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Made by kids, for kids</h2>
+      <p>We're <b>Dave and Diya Raman</b>, students like you. We made this so every kid can get what's already theirs.</p>
+      <p>A free, nonprofit, nonpartisan student project. Not a government website.</p>
+      <p style="font-size:15px;opacity:.9">This is our best understanding as students, not financial or tax advice. For official details, visit <a href="https://trumpaccounts.gov/" target="_blank" rel="noopener">trumpaccounts.gov</a> or call 1-866-USA-4547.</p>
+    </div>
+    <div>
+      <p class="safe">🛡️ Stay safe: Never share your Social Security number with anyone who calls, texts or emails you.</p>
+      <p style="font-size:15px;opacity:.9">We count website visits and button taps only. We never collect names or personal information.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- Edit these two numbers each month (combined total from all schools' signed slips)
+const FAMILIES_CLAIMED = 0;
+const GOAL = 1000;
+(function(){
+  const fmt = n => Number(n).toLocaleString('en-US');
+  document.getElementById('famNum').textContent = fmt(FAMILIES_CLAIMED);
+  document.getElementById('goalNum').textContent = fmt(GOAL);
+  const pct = Math.max(0, Math.min(100, GOAL ? FAMILIES_CLAIMED / GOAL * 100 : 0));
+  document.getElementById('fill').style.width = pct + '%';
+  document.getElementById('bar').setAttribute('aria-label', fmt(FAMILIES_CLAIMED) + ' of ' + fmt(GOAL) + ' families');
+})();
+</script>
+</body>
+</html>
