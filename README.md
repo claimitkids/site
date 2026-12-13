@@ -4,10 +4,16 @@ Website for the **Trump Account Awareness Project: By the Kids, For the Kids**, 
 
 The site is one page (`index.html`) hosted free on GitHub Pages at claimitkids.com.
 
-## Monthly update: "Together so far"
+## How "Together so far" is counted
+
+Total shown = `FAMILIES_CLAIMED` (in index.html) + online slips with **Yes** on question 2, counted automatically by GoatCounter at the path `/slip-yes` (GoatCounter setting "Allow adding visitor counts on your website" must be on; the number can take up to a few hours to update).
+
+`FAMILIES_CLAIMED` holds only **paper** slips with Yes on question 2 (plus 1 online slip sent before automatic counting started). Do not add online slips to it, or they will be counted twice. If a test or duplicate online slip gets counted, subtract it from `FAMILIES_CLAIMED`.
+
+## Monthly update (paper slips)
 
 1. Add up the slip counts from every school's faculty sponsor (one combined total, no names).
-2. Open `index.html`, find `const FAMILIES_CLAIMED = 0;` near the bottom, and change the number.
+2. Open `index.html`, find `const FAMILIES_CLAIMED` near the bottom, and set it to the paper total (plus the 1 early online slip).
 3. Commit with a message like `March 2027 total: 42`. The site updates in about a minute.
 
 ## Rules for this site

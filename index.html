@@ -241,7 +241,7 @@ footer a{color:var(--yel)}
     <h2 id="together" style="margin-bottom:6px">Together so far</h2>
     <div><span class="num" id="famNum">0</span> <span style="font-weight:800;font-size:22px">families claimed with our help</span></div>
     <div class="bar" role="img" id="bar" aria-label="Progress toward our goal"><div class="fill" id="fill"></div></div>
-    <p style="margin:0;font-weight:700">Our goal: <span id="goalNum">1,000</span> families. Counted from parent slips, paper and online.<br><span style="font-weight:600;font-size:15px">We just launched for the 2026–2027 school year, so we're starting at zero. We update this number every month.</span></p>
+    <p style="margin:0;font-weight:700">Our goal: <span id="goalNum">1,000</span> families. Counted from parent slips, paper and online.<br><span style="font-weight:600;font-size:15px">Online slips are added automatically (it can take a few hours to show). Paper slips are added every month.</span></p>
   </div>
 </section>
 </main>
@@ -263,15 +263,36 @@ footer a{color:var(--yel)}
 
 <script>
 // ---- Edit these two numbers each month (combined total from all schools' signed slips)
-const FAMILIES_CLAIMED = 0;
+// FAMILIES_CLAIMED = paper slips (Yes on question 2) + online slips sent BEFORE automatic counting started.
+// Online slips with Yes on question 2 are now added automatically from GoatCounter (path /slip-yes).
+const FAMILIES_CLAIMED = 1;
 const GOAL = 1000;
 (function(){
   const fmt = n => Number(n).toLocaleString('en-US');
-  document.getElementById('famNum').textContent = fmt(FAMILIES_CLAIMED);
+  function show(total){
+    document.getElementById('famNum').textContent = fmt(total);
+    const pct = Math.max(0, Math.min(100, GOAL ? total / GOAL * 100 : 0));
+    document.getElementById('fill').style.width = pct + '%';
+    document.getElementById('bar').setAttribute('aria-label', fmt(total) + ' of ' + fmt(GOAL) + ' families');
+  }
   document.getElementById('goalNum').textContent = fmt(GOAL);
-  const pct = Math.max(0, Math.min(100, GOAL ? FAMILIES_CLAIMED / GOAL * 100 : 0));
-  document.getElementById('fill').style.width = pct + '%';
-  document.getElementById('bar').setAttribute('aria-label', fmt(FAMILIES_CLAIMED) + ' of ' + fmt(GOAL) + ' families');
+  show(FAMILIES_CLAIMED);
+  try {
+    fetch('https://claimitkids.goatcounter.com/counter/' + encodeURIComponent('/slip-yes') + '.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.count) { const n = parseInt(String(d.count).replace(/[^0-9]/g, ''), 10); if (n > 0) show(FAMILIES_CLAIMED + n); } })
+      .catch(() => {});
+  } catch (e) {}
+  // When a parent sends the online slip with Yes on question 2, count it before the form goes to FormSubmit.
+  const f = document.getElementById('oform');
+  if (f) f.addEventListener('submit', function(ev){
+    if (f.dataset.sent) return;
+    const yes = f.querySelector('input[name="Q2"][value="Yes"]');
+    if (!(yes && yes.checked) || !window.goatcounter || !window.goatcounter.count) return;
+    ev.preventDefault(); f.dataset.sent = '1';
+    try { window.goatcounter.count({path: '/slip-yes', title: 'Online slip: claimed with our help', event: false}); } catch (e) {}
+    setTimeout(function(){ f.submit(); }, 400);
+  });
 })();
 </script>
 <script>try{document.getElementById('odate').value=new Date().toLocaleDateString('en-US');}catch(e){}</script>
