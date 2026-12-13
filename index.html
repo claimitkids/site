@@ -78,6 +78,10 @@ video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;bor
 .yn2 legend{padding:0 0 6px;font-weight:600;font-size:17px}
 .yn2 label{display:flex!important;align-items:center;gap:6px;font-weight:900}
 .warn{margin:0;color:#c1121f;font-weight:900}
+.older{margin-top:22px;padding:16px 20px;background:#eaf7ff;font-weight:700;font-size:17px;line-height:1.45}
+.sendrow{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 4px}
+.send{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 16px;border:3px solid #141414;box-shadow:4px 4px 0 #141414;background:#fff;color:#141414;font:inherit;font-weight:900;font-size:18px;text-decoration:none;cursor:pointer}
+.send:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #141414}
 footer{background:#141414;color:#f6ecd6;margin-top:30px}
 footer .wrap{padding-top:38px;padding-bottom:46px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px}
 footer h2{color:var(--yel);font-size:44px;margin-bottom:12px}
@@ -122,6 +126,9 @@ footer a{color:var(--yel)}
     <div class="panel card"><div class="emoji" aria-hidden="true">🌱</div><h3>It grows</h3><p>The money is invested, so it can grow while you grow up.</p></div>
     <div class="panel card"><div class="emoji" aria-hidden="true">🔒</div><h3>Yours at 18</h3><p>Nobody can spend it before you turn 18. It waits for you.</p></div>
   </div>
+  <div class="panel older">
+    <b>Born before 2025?</b> You won't get the $1,000, but your account still matters. Family and friends can add up to $5,000 a year in total, including up to $2,500 from a parent's job, and charities can add gifts. That works until the year before you turn 18, so the sooner it's claimed, the longer it can grow.
+  </div>
   <p class="fine">Gifts change over time and depend on your age. Updated December 2026.</p>
 </section>
 
@@ -136,9 +143,13 @@ footer a{color:var(--yel)}
 <section class="wrap" aria-labelledby="ask">
   <div class="panel ask">
     <h2 id="ask">Ask your parent!</h2>
-    <p style="margin:0 0 14px;font-weight:800">Read this out loud:</p>
+    <p style="margin:0 0 14px;font-weight:800">Say it, or send it:</p>
     <div class="bubble">"Mom, Dad, can you claim my Trump Account? It's free and takes about 10 minutes at trumpaccounts.gov."</div>
-    <p class="sib">👶 Have little brothers or sisters? Ask for theirs too!</p>
+    <div class="sendrow">
+      <button type="button" class="send" id="sendText" data-goatcounter-click="text-parent" data-goatcounter-title="Text this to a parent">📱 Text this to a parent</button>
+      <a class="send" id="sendWa" target="_blank" rel="noopener" data-goatcounter-click="whatsapp-parent" data-goatcounter-title="WhatsApp this to a parent">💬 WhatsApp</a>
+    </div>
+    <p class="sib">👫 Have brothers or sisters under 18? Ask for theirs too!</p>
     <a class="go" id="go" href="https://trumpaccounts.gov/" target="_blank" rel="noopener" data-goatcounter-click="helped-go-claim" data-goatcounter-title="This helped us: go to trumpaccounts.gov">✓ This helped us! Take us to trumpaccounts.gov →</a>
     <div><a class="direct" href="https://trumpaccounts.gov/" target="_blank" rel="noopener" data-goatcounter-click="direct-go-claim" data-goatcounter-title="Direct link to trumpaccounts.gov">Or go directly to trumpaccounts.gov</a></div>
     <p class="time">Only a parent or guardian claims it, in the official Trump Accounts app.</p>
@@ -216,5 +227,15 @@ const GOAL = 1000;
 })();
 </script>
 <script>try{document.getElementById('odate').value=new Date().toLocaleDateString('en-US');}catch(e){}</script>
+<script>
+(function(){try{
+var msg="Mom/Dad, most kids under 18 already have a Trump Account, but a parent has to claim it. It's free at the official site: https://trumpaccounts.gov. Our student project explains it: https://claimitkids.com";
+var wa=document.getElementById('sendWa'); wa.href='https://wa.me/?text='+encodeURIComponent(msg);
+document.getElementById('sendText').addEventListener('click',function(){
+  if(navigator.share){navigator.share({text:msg}).catch(function(){});}
+  else{location.href='sms:?&body='+encodeURIComponent(msg);}
+});
+}catch(e){}})();
+</script>
 </body>
 </html>
