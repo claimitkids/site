@@ -6,9 +6,9 @@ The site is one page (`index.html`) hosted free on GitHub Pages at claimitkids.c
 
 ## How "Together so far" is counted
 
-Total shown = `FAMILIES_CLAIMED` (in index.html) + online slips with **Yes** on question 2, counted automatically by GoatCounter at the path `/slip-yes` (GoatCounter setting "Allow adding visitor counts on your website" must be on; the number can take up to a few hours to update).
+Total shown = `FAMILIES_CLAIMED` (in index.html) + online slips with **Yes** on question 2, counted **instantly** by our small counter on Hostinger: https://energetic-purple-donkey-79.hostingersite.com/count.php (file `count.php` in that site's `public_html`; the number is stored in `count.txt` next to it). GoatCounter also logs each one as `/slip-yes` for records.
 
-`FAMILIES_CLAIMED` holds only **paper** slips with Yes on question 2 (plus 1 online slip sent before automatic counting started). Do not add online slips to it, or they will be counted twice. If a test or duplicate online slip gets counted, subtract it from `FAMILIES_CLAIMED`.
+`FAMILIES_CLAIMED` holds only **paper** slips with Yes on question 2 (plus the 2 online slips sent before the instant counter started). Do not add online slips to it, or they will be counted twice. If a test or duplicate online slip gets counted, subtract it from `FAMILIES_CLAIMED`.
 
 ## Monthly update (paper slips)
 
