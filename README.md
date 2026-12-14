@@ -32,6 +32,8 @@ Total shown = `FAMILIES_CLAIMED` (in index.html) + online slips with **Yes** on 
 - `claimitkids-QR.png`: QR code to claimitkids.com
 - `ClaimIt-QR-phone.png`: phone-screen QR card to save in Photos and show friends
 - `ClaimIt-QR-cards.pdf`: 10 QR mini cards per letter page, to print and cut
+- `learn.html`: Money Lab, the animated lessons page (time machine, race, save vs. invest, Rule of 72, quiz)
+- `about.html`: About us, why we started (dated facts with sources), who we are, values
 - `compare.html`: table comparing Trump Account, 529 plan, custodial account and Roth IRA
 - `faq.html`: frequently asked questions (keep answers matching trumpaccounts.gov)
 - `contact.html`: Contact us page (email link + form to contact@claimitkids.com)

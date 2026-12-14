@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About us · claimitkids.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script data-goatcounter="https://claimitkids.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--paper:#fdf0d2;--dot:rgba(240,170,60,.28);--yel:#ffd23f;--blue:#3a86ff;--green:#2bb673;--soft:#4a4338}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 2.5px,transparent 3px);background-size:22px 22px;color:#141414;font:19px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 22px 56px}
+.tag{display:inline-block;background:var(--yel);border:4px solid #141414;box-shadow:5px 5px 0 #141414;font-family:Bangers,sans-serif;letter-spacing:1.5px;font-size:20px;padding:3px 12px;transform:rotate(-2deg);color:#141414;text-decoration:none}
+h1{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1.5px;line-height:1;margin:28px 0 14px;font-size:clamp(48px,10vw,80px);color:var(--yel);-webkit-text-stroke:3px #141414;paint-order:stroke fill;text-shadow:5px 5px 0 #141414;transform:rotate(-1.5deg)}
+.panel{background:#fff;border:5px solid #141414;box-shadow:9px 9px 0 #141414;padding:24px 26px;margin-top:26px}
+.panel h2{font-family:Bangers,sans-serif;font-weight:400;letter-spacing:1px;font-size:34px;margin:0 0 8px}
+.mail{font-size:22px;font-weight:900;color:#141414}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:800}
+.opt{font-weight:600;font-size:14px;color:var(--soft)}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-weight:600;padding:10px 12px;border:3px solid #141414;border-radius:6px;background:#fff;color:#141414}
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:4px solid var(--blue);outline-offset:2px}
+.warn{margin:0;color:#c1121f;font-weight:900}
+button{justify-self:start;min-height:56px;padding:10px 22px;border:4px solid #141414;box-shadow:5px 5px 0 #141414;background:var(--yel);color:#141414;font-family:Bangers,sans-serif;font-size:26px;letter-spacing:1.2px;cursor:pointer}
+button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #141414}
+.fine{font-size:15px;color:var(--soft);margin:0}
+.sent{display:none;background:#e3f9ec;border:4px solid #141414;padding:14px 18px;font-weight:800;margin-top:20px}
+.back{display:inline-block;margin-top:26px;font-weight:900;color:#141414}
+
+.wrap{max-width:900px}
+.nav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0 0;font-weight:900}
+.nav a{color:#141414}
+.nav a[aria-current]{background:var(--yel);padding:0 6px;text-decoration:none;border:2px solid #141414}
+.panel p{font-weight:600}
+.reveal{opacity:1}
+.founders{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.founder{border:4px solid #141414;box-shadow:6px 6px 0 #141414;background:#fff4c7;padding:16px;text-align:center}
+.founder .av{font-size:56px;line-height:1}
+.founder b{display:block;font-family:Bangers,sans-serif;font-weight:400;font-size:30px;letter-spacing:1px;margin-top:6px}
+.founder span{font-weight:700}
+.vals{display:grid;gap:10px;margin-top:10px}
+.vals div{border:3px solid #141414;background:#eaf7ff;padding:10px 12px;font-weight:700}
+@media(max-width:640px){.founders{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.why{background:#fff}
+.why h2{font-size:42px}
+.whylead{font-size:20px;font-weight:800!important}
+.why h3{font-family:Bangers,sans-serif;font-weight:400;font-size:30px;letter-spacing:1px;margin:22px 0 8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.stat{border:4px solid #141414;box-shadow:6px 6px 0 #141414;background:#fff4c7;padding:14px;text-align:center}
+.stat:nth-child(2){background:#f9dca4}
+.snum{font-family:Bangers,sans-serif;font-size:clamp(64px,13vw,96px);line-height:1}
+.slab{font-weight:900}
+.dots{display:flex;flex-wrap:wrap;gap:6px;font-size:38px;justify-content:center;margin-top:8px}
+.dots span{filter:grayscale(1);opacity:.55}
+.dots .on{filter:none;opacity:1;animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{50%{transform:translateY(-8px) rotate(-10deg)}}
+.dotcap{text-align:center;font-size:18px}
+.unlock{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.unlock div{border:3px solid #141414;background:#eaf7ff;padding:10px 12px;font-weight:700}
+.mission{margin:0;padding-left:0;list-style:none;counter-reset:m;display:grid;gap:10px}
+.mission li{counter-increment:m;position:relative;border:3px solid #141414;background:#e3f9ec;padding:10px 12px 10px 56px;font-weight:600}
+.mission li:before{content:counter(m);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--yel);border:3px solid #141414;font-family:Bangers,sans-serif;font-size:22px;display:flex;align-items:center;justify-content:center}
+@media(max-width:640px){.unlock{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="tag" href="https://claimitkids.com/">Trump Account Awareness Project · By the Kids, For the Kids</a>
+  <nav class="nav" aria-label="Pages"><a href="https://claimitkids.com/">🏠 Home</a><a href="learn.html">🧪 Money Lab</a><a href="compare.html">📊 Compare accounts</a><a href="faq.html">❓ FAQ</a><a href="about.html" aria-current="page">💡 About us</a><a href="contact.html">✉️ Contact us</a></nav>
+  <h1>About us</h1>
+  <p style="margin:0;font-weight:800;font-size:20px">The Trump Account Awareness Project: By the Kids, For the Kids is a free, nonprofit, nonpartisan student project that brings practical money skills to middle and high school students.</p>
+
+  <section class="panel why reveal in" id="why">
+    <h2>Why we started</h2>
+    <p class="whylead">In October 2026, the U.S. Treasury automatically opened a Trump Account for almost every U.S. kid under 18 with a Social Security number. But most families don't know it's there.</p>
+    <div class="stats">
+      <div class="stat"><div class="snum" data-to="70">0</div><div class="slab">million accounts opened (nearly)</div></div>
+      <div class="stat"><div class="snum" data-to="8">0</div><div class="slab">million claimed by late 2026</div></div>
+    </div>
+    <div class="dots" aria-label="About 1 in 9 accounts claimed">
+      <span class="on">🙋</span><span>😴</span><span>😴</span><span>😴</span><span>😴</span><span>😴</span><span>😴</span><span>😴</span><span>😴</span>
+    </div>
+    <p class="dotcap">About <b>1 in 9</b> accounts has been claimed. The rest are waiting for a parent or guardian.</p>
+    <h3>Why claiming matters</h3>
+    <div class="unlock">
+      <div>🔓 <b>Manage it:</b> a parent can see and manage the account.</div>
+      <div>👪 <b>Get gifts:</b> family, friends and employers can add up to $5,000 a year.</div>
+      <div>🎁 <b>Get donor gifts:</b> some, like SpaceX's planned shares, go only to claimed accounts.</div>
+      <div>👶 <b>Get $1,000:</b> parents of kids born 2025–2028 can ask for the Treasury deposit.</div>
+    </div>
+    <h3>That's where kids come in</h3>
+    <p>Parents are busy, and many think opening an investment account takes lots of paperwork or money. So we learn how money grows, then bring it home. Here's your family check-in mission:</p>
+    <ol class="mission">
+      <li><b>Talk at dinner.</b> Share what you learned here, and tell your parent your account probably already exists.</li>
+      <li><b>Go to the official site together.</b> Only <a href="https://trumpaccounts.gov/" target="_blank" rel="noopener">trumpaccounts.gov</a> or the official Trump Accounts app.</li>
+      <li><b>Your parent claims it.</b> They confirm who they are and that they're your parent or guardian, check your details and accept the terms. It takes minutes.</li>
+    </ol>
+    <p class="fine">Sources: <a href="https://401kspecialistmag.com/billions-in-trump-account-contributions-sit-unclaimed-as-donors-urge-parents-to-act/" target="_blank" rel="noopener">401(k) Specialist</a> (about 8 million of nearly 70 million claimed) and <a href="https://www.cbsnews.com/news/trump-accounts-unclaimed-michael-dell/" target="_blank" rel="noopener">CBS News</a>. As of December 2026.</p>
+  </section>
+
+
+  <section class="panel">
+    <h2>Who we are</h2>
+    <p>Two students started this project, with an adult advisor who reviews everything we make.</p>
+    <div class="founders">
+      <div class="founder"><div class="av">🧑‍🎓</div><b>Dave Raman</b><span>Co-founder · 9th grade</span></div>
+      <div class="founder"><div class="av">👩‍🎓</div><b>Diya Raman</b><span>Co-founder · 8th grade</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>What we stand for</h2>
+    <div class="vals">
+      <div>📚 <b>Education first:</b> we teach how saving, investing and compound growth work.</div>
+      <div>⚖️ <b>Nonpartisan:</b> no politics, just facts checked against trumpaccounts.gov.</div>
+      <div>🔒 <b>Privacy first:</b> we never collect, sell or store students' personal information. Anything sent by accident is permanently deleted.</div>
+      <div>🤝 <b>Together, not against each other:</b> one shared goal for every school, no competition.</div>
+    </div>
+  </section>
+
+  <section class="panel" style="background:#eaf7ff">
+    <h2>Get involved</h2>
+    <p style="margin:0">Are you a student, teacher or school leader who'd like to bring this project to your school? Reach us at <a href="mailto:contact@claimitkids.com">contact@claimitkids.com</a> or on our <a href="contact.html">Contact us</a> page.</p>
+  </section>
+
+  <p class="fine" style="margin-top:30px">This is our best understanding as students, not financial or tax advice. For official details, check <a href="https://trumpaccounts.gov/" target="_blank" rel="noopener">trumpaccounts.gov</a> or call 1-866-USA-4547. Updated December 2026.</p>
+  <p class="fine" style="margin-top:8px">A free, nonprofit, nonpartisan student project. Not a government website.</p>
+  <a class="back" href="https://claimitkids.com/">← Back to claimitkids.com</a>
+</div>
+<script>
+(function(){var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,to=+el.dataset.to;
+ if(reduce){el.textContent=to;}else{var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st);})(t0);}
+ so.unobserve(el);}});},{threshold:.5});document.querySelectorAll('.snum').forEach(function(el){so.observe(el);});}catch(e){document.querySelectorAll('.snum').forEach(function(el){el.textContent=el.dataset.to;});}
+})();
+</script>
+</body>
+</html>

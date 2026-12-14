@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Lab · claimitkids.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script data-goatcounter="https://claimitkids.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--paper:#fdf0d2;--dot:rgba(240,170,60,.28);--yel:#ffd23f;--blue:#3a86ff;--green:#2bb673;--soft:#4a4338}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 2.5px,transparent 3px);background-size:22px 22px;color:#141414;font:19px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 22px 56px}
+.tag{display:inline-block;background:var(--yel);border:4px solid #141414;box-shadow:5px 5px 0 #141414;font-family:Bangers,sans-serif;letter-spacing:1.5px;font-size:20px;padding:3px 12px;transform:rotate(-2deg);color:#141414;text-decoration:none}
+h1{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1.5px;line-height:1;margin:28px 0 14px;font-size:clamp(48px,10vw,80px);color:var(--yel);-webkit-text-stroke:3px #141414;paint-order:stroke fill;text-shadow:5px 5px 0 #141414;transform:rotate(-1.5deg)}
+.panel{background:#fff;border:5px solid #141414;box-shadow:9px 9px 0 #141414;padding:24px 26px;margin-top:26px}
+.panel h2{font-family:Bangers,sans-serif;font-weight:400;letter-spacing:1px;font-size:34px;margin:0 0 8px}
+.mail{font-size:22px;font-weight:900;color:#141414}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:800}
+.opt{font-weight:600;font-size:14px;color:var(--soft)}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-weight:600;padding:10px 12px;border:3px solid #141414;border-radius:6px;background:#fff;color:#141414}
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:4px solid var(--blue);outline-offset:2px}
+.warn{margin:0;color:#c1121f;font-weight:900}
+button{justify-self:start;min-height:56px;padding:10px 22px;border:4px solid #141414;box-shadow:5px 5px 0 #141414;background:var(--yel);color:#141414;font-family:Bangers,sans-serif;font-size:26px;letter-spacing:1.2px;cursor:pointer}
+button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #141414}
+.fine{font-size:15px;color:var(--soft);margin:0}
+.sent{display:none;background:#e3f9ec;border:4px solid #141414;padding:14px 18px;font-weight:800;margin-top:20px}
+.back{display:inline-block;margin-top:26px;font-weight:900;color:#141414}
+
+.wrap{max-width:900px}
+.nav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0 0;font-weight:900}
+.nav a{color:#141414}
+.nav a[aria-current]{background:var(--yel);padding:0 6px;text-decoration:none;border:2px solid #141414}
+.hero{position:relative;text-align:center;padding:10px 0 0}
+.hero h1{font-size:clamp(64px,14vw,120px);margin:30px 0 8px}
+.lead{font-weight:800;font-size:21px;margin:0 auto;max-width:620px}
+.coins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.coins span{position:absolute;top:-40px;font-size:34px;animation:fall 6s linear infinite}
+.coins span:nth-child(1){left:4%;animation-delay:0s}.coins span:nth-child(2){left:20%;animation-delay:2.2s}.coins span:nth-child(3){left:38%;animation-delay:4s}
+.coins span:nth-child(4){left:62%;animation-delay:1s}.coins span:nth-child(5){left:80%;animation-delay:3.1s}.coins span:nth-child(6){left:93%;animation-delay:5s}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(360px) rotate(300deg);opacity:0}}
+.stops{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
+.stops a{background:#fff;border:3px solid #141414;box-shadow:4px 4px 0 #141414;padding:6px 12px;font-weight:900;color:#141414;text-decoration:none;transition:transform .15s}
+.stops a:hover{transform:translateY(-3px) rotate(-1deg)}
+.stop{position:relative;padding-top:34px}
+.num{position:absolute;top:-24px;left:18px;width:52px;height:52px;border-radius:50%;background:var(--yel);border:4px solid #141414;font-family:Bangers,sans-serif;font-size:32px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #141414}
+.panel p{font-weight:600}
+.take{background:#e3f9ec;border:3px solid #141414;padding:12px 14px;margin:16px 0 0}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.tm{background:#fff4c7;border:3px solid #141414;padding:16px;margin-top:12px}
+.tml{font-weight:900;font-size:20px}
+input[type=range]{width:100%;accent-color:#2bb673;height:28px;padding:0;border:0;background:transparent}
+.tmrow{display:flex;align-items:center;gap:24px;margin-top:10px}
+.jar{position:relative;width:110px;height:150px;border:5px solid #141414;border-top-width:10px;border-radius:0 0 22px 22px;background:#fff;overflow:hidden;flex:none}
+.fill{position:absolute;left:0;right:0;bottom:0;height:10%;background:repeating-linear-gradient(45deg,#ffd23f 0 12px,#f5c400 12px 24px);transition:height .5s cubic-bezier(.2,1.4,.4,1)}
+.jarcoin{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:28px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.big{font-family:Bangers,sans-serif;font-size:clamp(52px,11vw,84px);line-height:1;color:var(--green);-webkit-text-stroke:2px #141414;paint-order:stroke fill;text-shadow:4px 4px 0 #141414}
+.tmnote{font-weight:900;font-size:18px;margin:4px 0 8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button,.go,.r72 button{font:inherit;font-weight:900;border:3px solid #141414;background:#fff;box-shadow:3px 3px 0 #141414;padding:4px 12px;cursor:pointer}
+.go{background:var(--yel);font-family:Bangers,sans-serif;font-size:28px;letter-spacing:1px;padding:8px 22px;margin-top:16px;box-shadow:5px 5px 0 #141414}
+.go:active,.chips button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141414}
+.racers{display:grid;gap:14px;margin-top:12px}
+.racer{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:center;background:#fff4c7;border:3px solid #141414;padding:12px}
+.who{font-weight:900;font-size:20px}.what{font-size:15px;font-weight:700}
+.track{grid-column:1/-1;height:30px;border:3px solid #141414;background:#fff;position:relative;overflow:hidden}
+.bar{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 2.4s cubic-bezier(.3,.1,.2,1)}
+.bar.a{background:repeating-linear-gradient(90deg,#2bb673 0 16px,#25a165 16px 32px)}
+.bar.b{background:repeating-linear-gradient(90deg,#3a86ff 0 16px,#2d6fd6 16px 32px)}
+.score{grid-column:1/-1;font-family:Bangers,sans-serif;font-size:34px;letter-spacing:1px}
+.flips{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.flip{position:relative;display:block;width:100%;height:300px;perspective:1000px;border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;color:#141414}
+.flip .front,.flip .back{position:absolute;inset:0;border:4px solid #141414;box-shadow:6px 6px 0 #141414;padding:18px;display:flex;flex-direction:column;gap:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s}
+.flip .front{background:#fff4c7;align-items:center;justify-content:center;text-align:center}
+.flip .front b{font-family:Bangers,sans-serif;font-weight:400;font-size:42px;letter-spacing:1px}
+.flip .front i{font-size:14px;color:var(--soft)}
+.flip .ico{font-size:54px;animation:drive 2.4s ease-in-out infinite}
+@keyframes drive{50%{transform:translateX(10px)}}
+.flip .back{background:#eaf7ff;transform:rotateY(180deg);font-size:15.5px;font-weight:600;overflow:auto}
+.flip .back>b{font-family:Bangers,sans-serif;font-weight:400;font-size:30px}
+.flip[aria-pressed=true] .front{transform:rotateY(-180deg)}
+.flip[aria-pressed=true] .back{transform:rotateY(0)}
+.trick{border:3px solid #141414;background:#fff4c7;padding:14px 16px;margin-top:14px}
+.trick h3{font-family:Bangers,sans-serif;font-weight:400;font-size:28px;letter-spacing:1px;margin:0 0 4px}
+.trick p{margin:0 0 8px}
+.r72out{font-size:20px;font-weight:700}.r72out b{font-size:24px}.eq{color:var(--soft);font-size:16px}
+.owner{display:flex;flex-wrap:wrap;gap:14px;font-size:38px}
+.owner span{animation:hop 1.8s ease-in-out infinite}
+.owner span:nth-child(2){animation-delay:.2s}.owner span:nth-child(3){animation-delay:.4s}.owner span:nth-child(4){animation-delay:.6s}.owner span:nth-child(5){animation-delay:.8s}
+@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-12px) rotate(-8deg)}}
+.q{border:3px solid #141414;background:#fff;padding:12px 14px;margin-top:12px}
+.q p{margin:0 0 8px;font-weight:900}
+.q .opts{display:grid;gap:8px}
+.q button{font:inherit;font-weight:700;text-align:left;border:3px solid #141414;background:#fff4c7;padding:8px 12px;cursor:pointer}
+.q button.right{background:#caecc8}.q button.wrong{background:#f9bebe}
+.q .why{margin:8px 0 0;font-weight:700;display:none}.q.done .why{display:block}
+.score2{font-family:Bangers,sans-serif;font-size:30px;letter-spacing:1px;margin:14px 0 0}
+.parents{background:#eaf7ff}
+.why{background:#fff}
+.why h2{font-size:42px}
+.whylead{font-size:20px;font-weight:800!important}
+.why h3{font-family:Bangers,sans-serif;font-weight:400;font-size:30px;letter-spacing:1px;margin:22px 0 8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.stat{border:4px solid #141414;box-shadow:6px 6px 0 #141414;background:#fff4c7;padding:14px;text-align:center}
+.stat:nth-child(2){background:#f9dca4}
+.snum{font-family:Bangers,sans-serif;font-size:clamp(64px,13vw,96px);line-height:1}
+.slab{font-weight:900}
+.dots{display:flex;flex-wrap:wrap;gap:6px;font-size:38px;justify-content:center;margin-top:8px}
+.dots span{filter:grayscale(1);opacity:.55}
+.dots .on{filter:none;opacity:1;animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{50%{transform:translateY(-8px) rotate(-10deg)}}
+.dotcap{text-align:center;font-size:18px}
+.unlock{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.unlock div{border:3px solid #141414;background:#eaf7ff;padding:10px 12px;font-weight:700}
+.mission{margin:0;padding-left:0;list-style:none;counter-reset:m;display:grid;gap:10px}
+.mission li{counter-increment:m;position:relative;border:3px solid #141414;background:#e3f9ec;padding:10px 12px 10px 56px;font-weight:600}
+.mission li:before{content:counter(m);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--yel);border:3px solid #141414;font-family:Bangers,sans-serif;font-size:22px;display:flex;align-items:center;justify-content:center}
+@media(max-width:640px){.unlock{grid-template-columns:1fr}}
+.confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;z-index:60;animation:conf 1.8s ease-in forwards}
+@keyframes conf{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+@media(max-width:640px){.flips{grid-template-columns:1fr}.flip{height:400px}.tmrow{gap:14px;align-items:flex-start}.jar{width:72px;height:104px}.chips button{padding:3px 9px}.racer{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.coins{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="tag" href="https://claimitkids.com/">Trump Account Awareness Project · By the Kids, For the Kids</a>
+  <nav class="nav" aria-label="Pages"><a href="https://claimitkids.com/">🏠 Home</a><a href="learn.html" aria-current="page">🧪 Money Lab</a><a href="compare.html">📊 Compare accounts</a><a href="faq.html">❓ FAQ</a><a href="about.html">💡 About us</a><a href="contact.html">✉️ Contact us</a></nav>
+  <header class="hero">
+    <div class="coins" aria-hidden="true"><span>🪙</span><span>💵</span><span>🪙</span><span>📈</span><span>🪙</span><span>💵</span></div>
+    <h1>Money Lab</h1>
+    <p class="lead">Learn how money grows, in five quick stops. Made by kids, for middle and high school students.</p>
+    <div class="stops" aria-label="Stops on this page">
+      <a href="#time">⏰ Time machine</a><a href="#race">🏁 The race</a><a href="#save">🚗 Save vs. invest</a><a href="#tricks">🧠 Money tricks</a><a href="#quiz">✅ Quiz</a>
+    </div>
+  </header>
+
+  <section class="panel stop reveal" id="time">
+    <span class="num">1</span>
+    <h2>Your superpower is time</h2>
+    <p>When you start matters more than how much you have. Put <b>$1,000</b> in a stock market index fund at birth, never touch it, and assume it grows <b>8% a year</b> (an example, not a promise). Drag the slider and watch it grow.</p>
+    <div class="tm">
+      <label for="age" class="tml">Your age: <b id="ageOut">18</b></label>
+      <input type="range" id="age" min="0" max="60" value="18" step="1" aria-describedby="tmVal">
+      <div class="tmrow">
+        <div class="jar" aria-hidden="true"><div class="fill" id="jarFill"></div><span class="jarcoin">🪙</span></div>
+        <div>
+          <div class="big" id="tmVal">$3,996</div>
+          <div class="tmnote" id="tmNote">High school graduation</div>
+          <div class="chips">
+            <button type="button" data-a="0">Birth</button><button type="button" data-a="18">18</button><button type="button" data-a="30">30</button><button type="button" data-a="60">60</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="take"><b>Takeaway:</b> you don't need to be rich to build wealth. Compound growth means your money earns money, and then that money earns money too.</p>
+  </section>
+
+  <section class="panel stop reveal" id="race">
+    <span class="num">2</span>
+    <h2>The teen vs. adult race</h2>
+    <p>Two savers put away <b>$25 a month</b>, growing 8% a year. Who has more at age 40? Make a guess, then press Race.</p>
+    <div class="racers">
+      <div class="racer"><div class="who">🧒 Student A</div><div class="what">Saves from 13 to 18, then stops<br><b>Puts in $1,500</b></div><div class="track"><div class="bar a" id="barA"></div></div><div class="score" id="scoreA">$0</div></div>
+      <div class="racer"><div class="who">🧑 Student B</div><div class="what">Waits, then saves from 30 to 40<br><b>Puts in $3,000</b></div><div class="track"><div class="bar b" id="barB"></div></div><div class="score" id="scoreB">$0</div></div>
+    </div>
+    <button type="button" class="go" id="raceBtn" data-goatcounter-click="lab-race">🏁 Race to age 40!</button>
+    <p class="take" id="raceTake" hidden><b>Student A wins</b> with about <b>$10,600</b>, more than double Student B's <b>$4,600</b>, after putting in half as much. Starting early gives money extra years to snowball.</p>
+  </section>
+
+  <section class="panel stop reveal" id="save">
+    <span class="num">3</span>
+    <h2>Saving vs. investing</h2>
+    <p>Both matter, but they do different jobs. Tap a card to flip it.</p>
+    <div class="flips">
+      <button type="button" class="flip" aria-pressed="false">
+        <span class="front"><span class="ico">🅿️🚗</span><b>Saving</b><span>The safe parking lot</span><i>Tap to flip</i></span>
+        <span class="back"><b>Saving</b><span><b>What:</b> cash in a bank savings account.</span><span><b>Best for:</b> short-term goals, like concert tickets or a used car.</span><span><b>The catch:</b> low interest. At 1%, $1,000 grows to only about $1,196 in 18 years, and rising prices can shrink what it buys.</span></span>
+      </button>
+      <button type="button" class="flip" aria-pressed="false">
+        <span class="front"><span class="ico">🛣️🏎️</span><b>Investing</b><span>The long-distance highway</span><i>Tap to flip</i></span>
+        <span class="back"><b>Investing</b><span><b>What:</b> owning tiny pieces of hundreds of companies through a broad index fund.</span><span><b>Best for:</b> long-term goals, 5 or more years away.</span><span><b>The catch:</b> prices go up and down in the short term, so patience is key. Over many years, stocks have historically grown faster than prices.</span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="panel stop reveal" id="tricks">
+    <span class="num">4</span>
+    <h2>Money tricks every student should know</h2>
+    <div class="trick">
+      <h3>The Rule of 72</h3>
+      <p>Divide 72 by the yearly growth rate to see roughly how many years it takes your money to double.</p>
+      <div class="r72">
+        <label for="rate">Growth rate</label>
+        <input type="range" id="rate" min="1" max="12" value="8" step="1">
+        <div class="r72out"><b id="rateOut">8%</b> → doubles in about <b id="dblOut">9 years</b> <span class="eq" id="eqOut">(72 ÷ 8 = 9)</span></div>
+      </div>
+    </div>
+    <div class="trick">
+      <h3>Be an owner, not just a customer</h3>
+      <p>Look at your shoes, phone, snacks or favorite game. Instead of only spending money at those companies, investing lets you own a tiny slice of them and share in their growth.</p>
+      <div class="owner" aria-hidden="true"><span>👟</span><span>📱</span><span>🍿</span><span>🎮</span><span>🍔</span></div>
+    </div>
+  </section>
+
+  <section class="panel stop reveal" id="quiz">
+    <span class="num">5</span>
+    <h2>Quick quiz</h2>
+    <p>Five questions. Tap an answer to check it.</p>
+    <div id="quizBox"></div>
+    <p class="score2" id="quizScore" aria-live="polite"></p>
+  </section>
+
+  <section class="panel parents reveal">
+    <h2>Parents and guardians: claim your child's account</h2>
+    <p>Most U.S. kids under 18 already have a Trump Account. A parent or guardian claims it at the official site, <a href="https://trumpaccounts.gov/" target="_blank" rel="noopener">trumpaccounts.gov</a>, or in the official app, where you can also check if your child qualifies for the $1,000 deposit for kids born 2025–2028.</p>
+    <p class="fine">claimitkids.com is a free, nonpartisan student project. Use only the official .gov site to claim or manage an account, and never enter a Social Security number on any other site.</p>
+  </section>
+
+  <p class="fine" style="margin-top:30px">All growth numbers are examples that assume 8% a year, with monthly saving compounded monthly. Real investments go up and down, and nothing here is guaranteed. This is our best understanding as students, not financial advice. Updated December 2026.</p>
+  <p class="fine" style="margin-top:8px">A free, nonprofit, nonpartisan student project. Not a government website. We never collect or sell students' personal information. Questions or want this at your school? <a href="contact.html">Contact us</a>.</p>
+  <a class="back" href="https://claimitkids.com/">← Back to claimitkids.com</a>
+</div>
+<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+// reveal on scroll
+try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}catch(e){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+var fmt=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+function countTo(el,to,ms){if(reduce){el.textContent=fmt(to);return;}var from=parseFloat(el.dataset.v||0),t0=performance.now();
+ function step(t){var p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(step);else el.dataset.v=to;}requestAnimationFrame(step);}
+// stat counters
+try{var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,to=+el.dataset.to;
+ if(reduce){el.textContent=to;}else{var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st);})(t0);}
+ so.unobserve(el);}});},{threshold:.5});document.querySelectorAll('.snum').forEach(function(el){so.observe(el);});}catch(e){document.querySelectorAll('.snum').forEach(function(el){el.textContent=el.dataset.to;});}
+// time machine
+var age=document.getElementById('age'),ageOut=document.getElementById('ageOut'),val=document.getElementById('tmVal'),note=document.getElementById('tmNote'),fill=document.getElementById('jarFill');
+var notes={0:'Birth',18:'High school graduation',30:'Early career',60:'Around retirement'};
+function tm(){var a=+age.value,v=1000*Math.pow(1.08,a);ageOut.textContent=a;countTo(val,v,600);
+ note.textContent=notes[a]||(a<18?'Still growing up':a<30?'Young adult':'Grown-up years');
+ fill.style.height=Math.max(6,Math.min(100,Math.log(v/1000)/Math.log(101.26)*100))+'%';}
+age.addEventListener('input',tm);
+document.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){age.value=b.dataset.a;tm();};});
+val.dataset.v=3996;tm();
+// race (monthly compounding at 8%/12, $25 deposited each month)
+function bal(s,stop,end){var b=0;for(var m=0;m<(end-s)*12;m++){b*=1+0.08/12;if(s+m/12<stop)b+=25;}return b;}
+var A=bal(13,18,40),B=bal(30,40,40);
+document.getElementById('raceBtn').onclick=function(){var bA=document.getElementById('barA'),bB=document.getElementById('barB');
+ bA.style.width='0';bB.style.width='0';document.getElementById('scoreA').dataset.v=0;document.getElementById('scoreB').dataset.v=0;
+ setTimeout(function(){bA.style.width='96%';bB.style.width=(96*B/A)+'%';countTo(document.getElementById('scoreA'),A,2400);countTo(document.getElementById('scoreB'),B,2400);},60);
+ setTimeout(function(){document.getElementById('raceTake').hidden=false;confetti();},reduce?0:2500);};
+// flips
+document.querySelectorAll('.flip').forEach(function(f){f.onclick=function(){f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!=='true');};});
+// rule of 72
+var rate=document.getElementById('rate');function r72(){var r=+rate.value,y=72/r;document.getElementById('rateOut').textContent=r+'%';
+ document.getElementById('dblOut').textContent=(Number.isInteger(y)?y:y.toFixed(1))+' years';document.getElementById('eqOut').textContent='(72 ÷ '+r+' = '+(Number.isInteger(y)?y:y.toFixed(1))+')';}
+rate.addEventListener('input',r72);r72();
+// quiz
+var Q=[
+ ['What matters more for growing money: how much you start with, or how early you start?',['How much you start with','How early you start'],1,'Time lets compound growth snowball. Student A put in half as much and still ended with more than double.'],
+ ['At 8% a year, about how long does it take money to double?',['About 4 years','About 9 years','About 20 years'],1,'Rule of 72: 72 ÷ 8 = 9 years.'],
+ ['Which is better for a goal 10 years away?',['A savings account','A broad index fund'],1,'Long-term goals (5+ years) usually fit investing. Short-term goals fit saving.'],
+ ['What does owning an index fund mean?',['Owning tiny pieces of many companies','Lending money to one company','A bank account with high interest'],0,'An index fund holds small pieces of hundreds of companies at once.'],
+ ['Where should a parent claim a Trump Account?',['Any website that asks','trumpaccounts.gov or the official app','By texting a Social Security number'],1,'Only the official site or app. Never share a Social Security number with anyone who contacts you.']];
+var box=document.getElementById('quizBox'),score=0,done=0;
+Q.forEach(function(q,i){var d=document.createElement('div');d.className='q';var p=document.createElement('p');p.textContent=(i+1)+'. '+q[0];d.appendChild(p);
+ var o=document.createElement('div');o.className='opts';q[1].forEach(function(t,j){var b=document.createElement('button');b.type='button';b.textContent=t;
+  b.onclick=function(){if(d.classList.contains('done'))return;d.classList.add('done');b.classList.add(j===q[2]?'right':'wrong');o.children[q[2]].classList.add('right');
+   if(j===q[2])score++;done++;if(done===Q.length){document.getElementById('quizScore').textContent='You got '+score+' of '+Q.length+'! '+(score===Q.length?'Money master! 🏆':'Nice try, flip back up and give it another look.');if(score===Q.length)confetti();
+    try{window.goatcounter&&goatcounter.count({path:'lab-quiz-done',event:true,title:'Money Lab quiz finished'});}catch(e){}}};o.appendChild(b);});
+ d.appendChild(o);var w=document.createElement('p');w.className='why';w.textContent=q[3];d.appendChild(w);box.appendChild(d);});
+function confetti(){if(reduce)return;var e=['🪙','💵','🎉','⭐'];for(var i=0;i<24;i++){var s=document.createElement('span');s.className='confetti';s.textContent=e[i%4];
+ s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(function(x){return function(){x.remove();};}(s),2600);}}
+})();
+</script>
+</body>
+</html>
