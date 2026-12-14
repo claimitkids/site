@@ -124,6 +124,12 @@ input[type=range]{width:100%;accent-color:#3a86ff;height:32px}
 .qrbox img{width:min(80vw,62vh,520px);height:auto;background:#fff;border:5px solid #141414;padding:10px;image-rendering:pixelated}
 .qrbox span{font-weight:900;font-size:28px}
 .qrbox button{font:inherit;font-weight:900;font-size:18px;padding:8px 18px;border:3px solid #141414;background:#fff;cursor:pointer}
+.slipmini{margin-top:18px;padding:16px 18px;background:#fff4c7;display:flex;flex-direction:column;gap:8px;transform:rotate(-.6deg)}
+.slipmini .smt{font-family:Bangers,sans-serif;font-weight:400;font-size:30px;letter-spacing:1px;line-height:1}
+.slipmini span{font-weight:700}
+.smbtn{align-self:flex-start;display:inline-flex;align-items:center;min-height:50px;padding:8px 18px;border:4px solid #141414;box-shadow:5px 5px 0 #141414;background:#2bb673;color:#fff;font-family:Bangers,sans-serif;font-size:24px;letter-spacing:1px;text-decoration:none;-webkit-text-stroke:1px #141414;paint-order:stroke fill}
+.smbtn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #141414}
+.smpdf{font-weight:900;color:#141414}
 footer{background:#141414;color:#f6ecd6;margin-top:30px}
 footer .wrap{padding-top:38px;padding-bottom:46px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px}
 footer h2{color:var(--yel);font-size:44px;margin-bottom:12px}
@@ -205,6 +211,12 @@ footer a{color:var(--yel)}
   <div>
     <h2 id="watch">Watch Leo and Maya</h2>
     <p class="big" style="margin-top:0">See how their mom claims their accounts in 10 easy steps.</p>
+    <div class="panel slipmini">
+      <b class="smt">📝 Parents: did we help?</b>
+      <span>Tell us in 1 minute. No child's name needed.</span>
+      <a class="smbtn" href="#slip" id="slipJump" data-goatcounter-click="slip-mini-open" data-goatcounter-title="Opened slip from video area">✍️ Fill in the parent slip</a>
+      <a class="smpdf" href="Parent-Verification-Slip.pdf" target="_blank" rel="noopener" data-goatcounter-click="slip-open-pdf" data-goatcounter-title="Parent slip PDF opened">🖨️ Or print it (PDF)</a>
+    </div>
   </div>
 </section>
 
@@ -412,5 +424,6 @@ document.getElementById('sendText').addEventListener('click',function(){
 <script>(function(){try{var o=document.getElementById('qrover');document.getElementById('qbig').onclick=function(){o.hidden=false;};
 document.getElementById('qclose').onclick=function(){o.hidden=true;};o.onclick=function(e){if(e.target===o)o.hidden=true;};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')o.hidden=true;});}catch(e){}})();</script>
+<script>(function(){try{var j=document.getElementById('slipJump');j.addEventListener('click',function(e){var d=document.querySelector('details.online');if(d){d.open=true;}});}catch(e){}})();</script>
 </body>
 </html>
