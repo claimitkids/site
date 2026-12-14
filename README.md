@@ -30,5 +30,7 @@ Total shown = `FAMILIES_CLAIMED` (in index.html) + online slips with **Yes** on 
 - `Parent-Verification-Slip.pdf`: the printable parent slip
 - Online slip: the form in `index.html` sends to contact@claimitkids.com through FormSubmit; `thanks.html` is shown after sending. Keep its questions the same as the PDF. Online slips are counted in the same combined total; delete them at the end of the school year.
 - `claimitkids-QR.png`: QR code to claimitkids.com
+- `compare.html`: table comparing Trump Account, 529 plan, custodial account and Roth IRA
+- `faq.html`: frequently asked questions (keep answers matching trumpaccounts.gov)
 - `contact.html`: Contact us page (email link + form to contact@claimitkids.com)
 - `CNAME`: tells GitHub Pages to use claimitkids.com
