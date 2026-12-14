@@ -256,6 +256,7 @@ footer a{color:var(--yel)}
     </div>
     <div>
       <p class="safe">🛡️ Stay safe: Never share your Social Security number with anyone who calls, texts or emails you.</p>
+      <p id="visits" style="font-size:20px;font-weight:900;margin:0 0 6px;display:none">👀 <span id="visitNum"></span> visits to our website so far</p>
       <p style="font-size:15px;opacity:.9">The website counts visits and button taps only, with no cookies. The parent slip asks for a phone number and optional initials, never a child's name.</p>
     </div>
   </div>
@@ -371,6 +372,14 @@ document.getElementById('sendText').addEventListener('click',function(){
   if(navigator.share){navigator.share({text:msg}).catch(function(){});}
   else{location.href='sms:?&body='+encodeURIComponent(msg);}
 });
+}catch(e){}})();
+</script>
+<script>
+(function(){try{
+  fetch('https://claimitkids.goatcounter.com/counter/' + encodeURIComponent('/') + '.json')
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.count) { document.getElementById('visitNum').textContent = d.count; document.getElementById('visits').style.display = ''; } })
+    .catch(() => {});
 }catch(e){}})();
 </script>
 </body>
