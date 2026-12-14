@@ -1,6 +1,6 @@
 # claimitkids.com
 
-Website for the **Trump Account Awareness Project: By the Kids, For the Kids**, a student-led, nonprofit, nonpartisan financial-literacy project by Dave Raman and Diya Raman. Kids help kids, who take the message home so their parents can claim the child's Trump Account at trumpaccounts.gov.
+Website for the **Financial Literacy Awareness Project for trumpaccounts.gov: By the Kids, For the Kids**, a student-led, nonprofit, nonpartisan financial-literacy project by Dave Raman and Diya Raman. Kids help kids, who take the message home so their parents can claim the child's Trump Account at trumpaccounts.gov.
 
 The site is one page (`index.html`) hosted free on GitHub Pages at claimitkids.com.
 
