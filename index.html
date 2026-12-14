@@ -129,6 +129,11 @@ input[type=range]{width:100%;accent-color:#3a86ff;height:32px}
 .slipmini span{font-weight:700}
 .smbtn{align-self:flex-start;display:inline-flex;align-items:center;min-height:50px;padding:8px 18px;border:4px solid #141414;box-shadow:5px 5px 0 #141414;background:#2bb673;color:#fff;font-family:Bangers,sans-serif;font-size:24px;letter-spacing:1px;text-decoration:none;-webkit-text-stroke:1px #141414;paint-order:stroke fill}
 .smbtn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #141414}
+.slipmini .online[open] summary.smbtn{background:#1e8f58}
+.slipmini .online[open]{margin-bottom:10px}
+.slipmini:has(details[open]){transform:none}
+.slipmini .oform .dl{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 20px;border:4px solid #141414;box-shadow:5px 5px 0 #141414;background:var(--yel);color:#141414;font-family:Bangers,sans-serif;font-size:24px;letter-spacing:1.2px;cursor:pointer;justify-self:start}
+.slipmini .oform input:not([type=radio]):not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box}
 .smpdf{font-weight:900;color:#141414}
 footer{background:#141414;color:#f6ecd6;margin-top:30px}
 footer .wrap{padding-top:38px;padding-bottom:46px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px}
@@ -211,39 +216,11 @@ footer a{color:var(--yel)}
   <div>
     <h2 id="watch">Watch Leo and Maya</h2>
     <p class="big" style="margin-top:0">See how their mom claims their accounts in 10 easy steps.</p>
-    <div class="panel slipmini">
+    <div class="panel slipmini" id="slip">
       <b class="smt">📝 Parents: did we help?</b>
       <span>Tell us in 1 minute. No child's name needed.</span>
-      <a class="smbtn" href="#slip" id="slipJump" data-goatcounter-click="slip-mini-open" data-goatcounter-title="Opened slip from video area">✍️ Fill in the parent slip</a>
-      <a class="smpdf" href="Parent-Verification-Slip.pdf" target="_blank" rel="noopener" data-goatcounter-click="slip-open-pdf" data-goatcounter-title="Parent slip PDF opened">🖨️ Or print it (PDF)</a>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" aria-labelledby="ask">
-  <div class="panel ask">
-    <h2 id="ask">Ask your parent!</h2>
-    <p style="margin:0 0 14px;font-weight:800">Say it, or send it:</p>
-    <div class="bubble">"Mom, Dad, can you claim my Trump Account? It's free and takes about 10 minutes at trumpaccounts.gov."</div>
-    <div class="sendrow">
-      <button type="button" class="send" id="sendText" data-goatcounter-click="text-parent" data-goatcounter-title="Text this to a parent">📱 Text this to a parent</button>
-      <a class="send" id="sendWa" target="_blank" rel="noopener" data-goatcounter-click="whatsapp-parent" data-goatcounter-title="WhatsApp this to a parent">💬 WhatsApp</a>
-    </div>
-    <p class="sib">👫 Have brothers or sisters under 18? Ask for theirs too!</p>
-    <a class="go" id="go" href="https://trumpaccounts.gov/" target="_blank" rel="noopener" data-goatcounter-click="helped-go-claim" data-goatcounter-title="This helped us: go to trumpaccounts.gov">✓ This helped us! Take us to trumpaccounts.gov →</a>
-    <div><a class="direct" href="https://trumpaccounts.gov/" target="_blank" rel="noopener" data-goatcounter-click="direct-go-claim" data-goatcounter-title="Direct link to trumpaccounts.gov">Or go directly to trumpaccounts.gov</a></div>
-    <p class="time">Only a parent or guardian claims it, at trumpaccounts.gov or in the official Trump Accounts app.</p>
-  </div>
-</section>
-
-<section class="wrap" aria-labelledby="slip">
-  <div class="panel slipbox">
-    <div class="ico" aria-hidden="true">📝</div>
-    <div>
-      <h2 id="slip" style="margin-bottom:10px">Parent slip</h2>
-      <p style="margin:0 0 14px;font-weight:700;font-size:19px">Did we help your family? Parents, fill in the quick slip online, or print it and send it back to your child's school. Please don't write your child's name on it.</p>
       <details class="online">
-        <summary class="dl" data-goatcounter-click="slip-online-open" data-goatcounter-title="Opened online parent slip">✍️ Fill in the slip online</summary>
+        <summary class="smbtn" data-goatcounter-click="slip-online-open" data-goatcounter-title="Opened online parent slip">✍️ Fill in the parent slip</summary>
         <form action="https://formsubmit.co/contact@claimitkids.com" method="POST" class="oform" id="oform">
           <input type="hidden" name="_subject" value="Online parent slip – claimitkids.com">
           <input type="hidden" name="_template" value="table">
@@ -263,8 +240,24 @@ footer a{color:var(--yel)}
           <button type="submit" class="dl" data-goatcounter-click="slip-online-submit" data-goatcounter-title="Submitted online parent slip">Send my slip ✓</button>
         </form>
       </details>
-      <div><a class="direct" href="Parent-Verification-Slip.pdf" target="_blank" rel="noopener" data-goatcounter-click="slip-open-pdf" data-goatcounter-title="Parent slip PDF opened">🖨️ Or open the slip to print (PDF)</a></div>
+      <a class="smpdf" href="Parent-Verification-Slip.pdf" target="_blank" rel="noopener" data-goatcounter-click="slip-open-pdf" data-goatcounter-title="Parent slip PDF opened">🖨️ Or print it (PDF) and send it back to your child's school</a>
     </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="ask">
+  <div class="panel ask">
+    <h2 id="ask">Ask your parent!</h2>
+    <p style="margin:0 0 14px;font-weight:800">Say it, or send it:</p>
+    <div class="bubble">"Mom, Dad, can you claim my Trump Account? It's free and takes about 10 minutes at trumpaccounts.gov."</div>
+    <div class="sendrow">
+      <button type="button" class="send" id="sendText" data-goatcounter-click="text-parent" data-goatcounter-title="Text this to a parent">📱 Text this to a parent</button>
+      <a class="send" id="sendWa" target="_blank" rel="noopener" data-goatcounter-click="whatsapp-parent" data-goatcounter-title="WhatsApp this to a parent">💬 WhatsApp</a>
+    </div>
+    <p class="sib">👫 Have brothers or sisters under 18? Ask for theirs too!</p>
+    <a class="go" id="go" href="https://trumpaccounts.gov/" target="_blank" rel="noopener" data-goatcounter-click="helped-go-claim" data-goatcounter-title="This helped us: go to trumpaccounts.gov">✓ This helped us! Take us to trumpaccounts.gov →</a>
+    <div><a class="direct" href="https://trumpaccounts.gov/" target="_blank" rel="noopener" data-goatcounter-click="direct-go-claim" data-goatcounter-title="Direct link to trumpaccounts.gov">Or go directly to trumpaccounts.gov</a></div>
+    <p class="time">Only a parent or guardian claims it, at trumpaccounts.gov or in the official Trump Accounts app.</p>
   </div>
 </section>
 
@@ -424,6 +417,5 @@ document.getElementById('sendText').addEventListener('click',function(){
 <script>(function(){try{var o=document.getElementById('qrover');document.getElementById('qbig').onclick=function(){o.hidden=false;};
 document.getElementById('qclose').onclick=function(){o.hidden=true;};o.onclick=function(e){if(e.target===o)o.hidden=true;};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')o.hidden=true;});}catch(e){}})();</script>
-<script>(function(){try{var j=document.getElementById('slipJump');j.addEventListener('click',function(e){var d=document.querySelector('details.online');if(d){d.open=true;}});}catch(e){}})();</script>
 </body>
 </html>
