@@ -174,43 +174,6 @@ footer a{color:var(--yel)}
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="what">
-  <h2 id="what">What could be in it?</h2>
-  <div class="cards">
-    <div class="panel card"><div class="emoji" aria-hidden="true">🎁</div><h3>Gifts</h3><p>Your account may get gifts, like shares of real companies. Kids born 2025–2028 may also get $1,000 from the U.S. Treasury.</p></div>
-    <div class="panel card"><div class="emoji" aria-hidden="true">🌱</div><h3>It grows</h3><p>The money is invested, so it can grow while you grow up.</p></div>
-    <div class="panel card"><div class="emoji" aria-hidden="true">🔒</div><h3>Yours at 18</h3><p>Nobody can spend it before you turn 18. It waits for you.</p></div>
-  </div>
-  <div class="panel older">
-    <b>Born before 2025?</b> You won't get the $1,000, but your account still matters. Family and friends can add up to $5,000 a year in total, including up to $2,500 from a parent's job, and charities can add gifts. That works until the year before you turn 18, so the sooner it's claimed, the longer it can grow.
-  </div>
-  <p class="fine">Gifts change over time and depend on your age. Updated December 2026.</p>
-</section>
-
-<section class="wrap" aria-labelledby="futureH">
-    <h2 id="futureH">See your future money</h2>
-    <div class="calc">
-      <div class="panel calcp">
-        <div class="ctl"><label>Free money to start (doesn't count toward $5,000)</label><div class="seg" id="seed"></div></div>
-        <div class="ctl"><label>Family gift to start (counts toward $5,000)</label><div class="seg" id="gift"></div>
-          <div class="custom"><label for="giftIn">Or type an amount:</label><div class="money"><span>$</span><input id="giftIn" type="number" inputmode="numeric" min="0" max="5000" step="1" placeholder="e.g. 300"></div></div></div>
-        <div class="ctl"><label>Added each month (chores, birthdays, family)</label><div class="seg" id="monthly"></div>
-          <div class="custom"><label for="moIn">Or type a monthly amount:</label><div class="money"><span>$</span><input id="moIn" type="number" inputmode="numeric" min="0" max="416" step="1" placeholder="e.g. 35"></div></div>
-          <p class="note" id="moNote">Family, friends and employers together can add up to $5,000 a year (about $416 a month). The family gift counts toward that $5,000 in the first year.</p></div>
-        <div class="ctl"><label for="age">Start saving at age <span id="agev">12</span></label><input type="range" id="age" min="0" max="17" value="12"></div>
-        <div class="ctl"><label>Average yearly growth (not guaranteed)</label><div class="seg" id="rate"></div></div>
-      </div>
-      <div>
-        <p style="margin:0 0 6px">At age 65, left untouched:</p>
-        <div class="result" id="big">$0</div>
-        <p id="putin" style="margin:8px 0 18px"></p>
-        <div class="cbars" id="bars" role="img" aria-live="polite"></div>
-        <div class="ages" id="ages"></div>
-        <p class="fine">Family deposits can be made until the year before you turn 18. Then the account works like your own retirement account (IRA) and keeps growing. Examples, not promises: investments can go down. Withdrawals before 59½ usually owe tax and a penalty. The $1,000 Treasury deposit is for kids born 2025–2028. The $250 is a charity gift for some kids in certain lower-income families. Neither counts toward the $5,000 yearly limit; family, friend and employer money does.</p>
-      </div>
-    </div>
-  </section>
-
 <section class="wrap watch" aria-labelledby="watch">
   <video controls playsinline preload="none" poster="video-poster.jpg" src="claim-it-video.mp4" aria-label="Claim It! video, about 2 minutes"></video>
   <div>
@@ -259,6 +222,43 @@ footer a{color:var(--yel)}
     <p class="time">Only a parent or guardian claims it, at trumpaccounts.gov or in the official Trump Accounts app.</p>
   </div>
 </section>
+
+<section class="wrap" aria-labelledby="what">
+  <h2 id="what">What could be in it?</h2>
+  <div class="cards">
+    <div class="panel card"><div class="emoji" aria-hidden="true">🎁</div><h3>Gifts</h3><p>Your account may get gifts, like shares of real companies. Kids born 2025–2028 may also get $1,000 from the U.S. Treasury.</p></div>
+    <div class="panel card"><div class="emoji" aria-hidden="true">🌱</div><h3>It grows</h3><p>The money is invested, so it can grow while you grow up.</p></div>
+    <div class="panel card"><div class="emoji" aria-hidden="true">🔒</div><h3>Yours at 18</h3><p>Nobody can spend it before you turn 18. It waits for you.</p></div>
+  </div>
+  <div class="panel older">
+    <b>Born before 2025?</b> You won't get the $1,000, but your account still matters. Family and friends can add up to $5,000 a year in total, including up to $2,500 from a parent's job, and charities can add gifts. That works until the year before you turn 18, so the sooner it's claimed, the longer it can grow.
+  </div>
+  <p class="fine">Gifts change over time and depend on your age. Updated December 2026.</p>
+</section>
+
+<section class="wrap" aria-labelledby="futureH">
+    <h2 id="futureH">See your future money</h2>
+    <div class="calc">
+      <div class="panel calcp">
+        <div class="ctl"><label>Free money to start (doesn't count toward $5,000)</label><div class="seg" id="seed"></div></div>
+        <div class="ctl"><label>Family gift to start (counts toward $5,000)</label><div class="seg" id="gift"></div>
+          <div class="custom"><label for="giftIn">Or type an amount:</label><div class="money"><span>$</span><input id="giftIn" type="number" inputmode="numeric" min="0" max="5000" step="1" placeholder="e.g. 300"></div></div></div>
+        <div class="ctl"><label>Added each month (chores, birthdays, family)</label><div class="seg" id="monthly"></div>
+          <div class="custom"><label for="moIn">Or type a monthly amount:</label><div class="money"><span>$</span><input id="moIn" type="number" inputmode="numeric" min="0" max="416" step="1" placeholder="e.g. 35"></div></div>
+          <p class="note" id="moNote">Family, friends and employers together can add up to $5,000 a year (about $416 a month). The family gift counts toward that $5,000 in the first year.</p></div>
+        <div class="ctl"><label for="age">Start saving at age <span id="agev">12</span></label><input type="range" id="age" min="0" max="17" value="12"></div>
+        <div class="ctl"><label>Average yearly growth (not guaranteed)</label><div class="seg" id="rate"></div></div>
+      </div>
+      <div>
+        <p style="margin:0 0 6px">At age 65, left untouched:</p>
+        <div class="result" id="big">$0</div>
+        <p id="putin" style="margin:8px 0 18px"></p>
+        <div class="cbars" id="bars" role="img" aria-live="polite"></div>
+        <div class="ages" id="ages"></div>
+        <p class="fine">Family deposits can be made until the year before you turn 18. Then the account works like your own retirement account (IRA) and keeps growing. Examples, not promises: investments can go down. Withdrawals before 59½ usually owe tax and a penalty. The $1,000 Treasury deposit is for kids born 2025–2028. The $250 is a charity gift for some kids in certain lower-income families. Neither counts toward the $5,000 yearly limit; family, friend and employer money does.</p>
+      </div>
+    </div>
+  </section>
 
 <section class="wrap" aria-labelledby="together">
   <div class="panel meter">
