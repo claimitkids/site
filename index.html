@@ -415,5 +415,8 @@ document.getElementById('sendText').addEventListener('click',function(){
 <script>(function(){try{var o=document.getElementById('qrover');document.getElementById('qbig').onclick=function(){o.hidden=false;};
 document.getElementById('qclose').onclick=function(){o.hidden=true;};o.onclick=function(e){if(e.target===o)o.hidden=true;};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')o.hidden=true;});}catch(e){}})();</script>
+<script>(function(){try{var v=document.querySelector('section.watch video');if(!v)return;var p=0,e=0;function c(path,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title,event:true});}catch(x){}}
+v.addEventListener('play',function(){if(!p){p=1;c('video-play','Video started');}});
+v.addEventListener('ended',function(){if(!e){e=1;c('video-finished','Video watched to the end');}});}catch(x){}})();</script>
 </body>
 </html>
