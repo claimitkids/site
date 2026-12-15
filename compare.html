@@ -51,6 +51,20 @@ details.q[open] summary::after{content:"–"}
 details.q[open] summary{border-bottom:2px dashed #bbb}
 details.q .a{padding:12px 18px 16px;font-weight:600}
 details.q .a p{margin:0 0 10px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pgrid .panel h3{font-family:Bangers,sans-serif;font-weight:400;font-size:28px;letter-spacing:1px;margin:0 0 8px;line-height:1.05}
+.pgrid .panel p{margin:0 0 8px;font-weight:600}
+.pgrid .panel ul,.pgrid .panel ol{margin:0;padding-left:22px;font-weight:600}
+.pgrid .panel li{margin:0 0 8px}
+.grow{display:grid;gap:12px;margin:8px 0 10px}
+.grow .row{display:grid;grid-template-columns:125px minmax(0,1fr);align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.grow .bw{display:flex;align-items:center;gap:8px;min-width:0}
+.grow .amt{font-family:Bangers,sans-serif;font-size:22px;letter-spacing:1px}
+.grow .bar{height:30px;border:3px solid #141414;background:var(--yel);flex:none}
+.scam{background:#ffe3e3}
+.free{background:#e3f9ec}
+.full{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -65,6 +79,52 @@ details.q .a p{margin:0 0 10px}
     <h2>A simple rule</h2>
     <p style="margin:0;font-weight:800">Trump Account for the long term. 529 plan for school. Custodial account for flexibility. Roth IRA once you have a job.</p>
   </div>
+
+  <h2 style="margin-top:40px">Good to know (share with your parents!)</h2>
+  <div class="pgrid">
+    <div class="panel free">
+      <h3>💵 Free $1,000? Ask for it!</h3>
+      <p>Were you, or a little brother or sister, born in 2025, 2026, 2027 or 2028? Then the U.S. Treasury may put $1,000 in the account.</p>
+      <p>But it doesn't happen by itself. A parent has to ask for it on a form called <b>Form 4547</b>. They can do it in the Trump Accounts app, at trumpaccounts.gov, or in their IRS online account.</p>
+    </div>
+    <div class="panel">
+      <h3>📈 Little bits grow big</h3>
+      <p>If a family adds a little every month from when you're born until you turn 18:</p>
+      <div class="grow">
+        <div class="row"><span>$25 a month</span><div class="bw"><div class="bar" style="width:calc((25/100)*(100% - 105px))"></div><span class="amt">≈ $9,700</span></div></div>
+        <div class="row"><span>$50 a month</span><div class="bw"><div class="bar" style="width:calc((50/100)*(100% - 105px))"></div><span class="amt">≈ $19,400</span></div></div>
+        <div class="row"><span>$100 a month</span><div class="bw"><div class="bar" style="width:calc((100/100)*(100% - 105px))"></div><span class="amt">≈ $38,700</span></div></div>
+      </div>
+      <p class="fine">With $25 a month, the family puts in $5,400. The rest is growth! This is just an example (6% growth a year). Real investments go up and down.</p>
+    </div>
+    <div class="panel">
+      <h3>⏰ 4 things to remember</h3>
+      <ul>
+        <li><b>December 31 is the last day</b> to add money for that year.</li>
+        <li><b>The money waits for you.</b> It can't come out until the year you turn 18, so families still need other savings for emergencies.</li>
+        <li><b>Age 17? Hurry!</b> A parent must claim the account by December 31 of the year you turn 17.</li>
+        <li><b>College money help:</b> nobody knows yet if this account changes how much help you get for college.</li>
+      </ul>
+    </div>
+    <div class="panel scam">
+      <h3>🛡️ Watch out for scams</h3>
+      <ul>
+        <li>Type <b>trumpaccounts.gov</b> yourself. Don't tap links in surprise texts or emails.</li>
+        <li>Never give out a Social Security number by text, email or phone call.</li>
+        <li>Not sure if it's real? Call the official help line: <b>1-866-USA-4547</b>.</li>
+      </ul>
+    </div>
+    <div class="panel full" style="background:#eaf7ff">
+      <h3>✅ What to do next</h3>
+      <ol>
+        <li>Ask a parent to find your Social Security card. Check that your name and birthday are right.</li>
+        <li>They claim your account at <a href="https://trumpaccounts.gov/" target="_blank" rel="noopener">trumpaccounts.gov</a>, and ask for the $1,000 if you can get it.</li>
+        <li>Pick a goal together: college, someday-retirement, or saving for anything.</li>
+        <li>Choose an amount your family can keep adding. Even $0 for now is OK!</li>
+      </ol>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:18px">Where we checked: IRS Trump Accounts FAQ, IRS Notice 2025-68, and tax experts at BDO and Thomson Reuters. Checked December 2026.</p>
   <p class="fine" style="margin-top:22px">Simplified for learning. Each account has more rules than fit in a table, and state rules can differ. Families with tax questions should ask a tax professional.</p>
 
   <p class="fine" style="margin-top:30px">This is our best understanding as students, not financial or tax advice. Rules can change; for official details, check <a href="https://trumpaccounts.gov/" target="_blank" rel="noopener">trumpaccounts.gov</a> or call 1-866-USA-4547. Updated December 2026.</p>
