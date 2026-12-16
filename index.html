@@ -321,7 +321,6 @@ button.go{cursor:pointer;margin:0 auto 0 0}
           <button type="submit" class="dl" data-goatcounter-click="slip-online-submit" data-goatcounter-title="Submitted online parent slip">Send my slip ✓</button>
         </form>
       </details>
-      <a class="smpdf" href="Parent-Verification-Slip.pdf" target="_blank" rel="noopener" data-goatcounter-click="slip-open-pdf" data-goatcounter-title="Parent slip PDF opened">🖨️ Or print it (PDF) and send it back to your child's school</a>
     </div>
   </div>
 </section>
@@ -390,7 +389,7 @@ button.go{cursor:pointer;margin:0 auto 0 0}
     <p id="nextMs" style="margin:0 0 8px;font-weight:800"></p>
     <div class="ms" id="ms" aria-label="Milestones"></div>
     <p id="cheer" class="cheer" style="display:none"></p>
-    <p style="margin:0;font-weight:700">Our goal: <span id="goalNum">1,000</span>+ families, and we won't stop there! Counted each time a family opens the parent slip, online or to print.</p>
+    <p style="margin:0;font-weight:700">Our goal: <span id="goalNum">1,000</span>+ families, and we won't stop there! Counted each time a family opens the online parent slip.</p>
 
   </div>
 </section>
@@ -424,6 +423,7 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 
 <script>
 // "Together so far" = online parent slip opened + paper slip PDF opened to print (it's a literacy program: looking counts).
+// Dec 16: the PDF link was removed from the site (online slip only for now); PDF_BEFORE and the counter's pdf number keep the earlier opens.
 // Counts from BEFORE the instant counter tracked them (GoatCounter, Dec 16): 14 online slip opens, 5 PDF opens.
 // The full breakdown (opened, sent, PDF, paper returned) is on add-paper-slips.html for Dave and Diya's final count.
 const OPENS_BEFORE = 14;
