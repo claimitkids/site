@@ -165,6 +165,10 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 .meter .chip.nx{opacity:1;border-style:dashed}
 .meter .chip.on{opacity:1;background:var(--yel);box-shadow:3px 3px 0 #141414}
 .meter .cheer{margin:0 0 10px;font-family:Bangers,sans-serif;font-size:28px;letter-spacing:1px;color:#e02424}
+.topstats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.topstats .ts{display:inline-flex;align-items:baseline;gap:6px;padding:4px 12px;border:3px solid #141414;box-shadow:3px 3px 0 #141414;background:#fff;color:#141414;text-decoration:none;font-weight:800;font-size:16px}
+.topstats .ts:first-child{background:var(--yel)}
+.topstats .tn{font-family:Bangers,sans-serif;font-size:24px;letter-spacing:1px;color:var(--blue);-webkit-text-stroke:1px #141414;paint-order:stroke fill}
 </style>
 </head>
 <body>
@@ -173,6 +177,10 @@ button.go{cursor:pointer;margin:0 auto 0 0}
   <span class="tag">Financial Literacy Awareness Project for trumpaccounts.gov<br>By the Kids, For the Kids</span>
   <p style="margin:14px 0 0;font-weight:800;font-size:17px">A free, nonprofit, nonpartisan student project</p>
   <nav class="topnav" aria-label="Pages"><a href="learn.html" data-goatcounter-click="nav-lab">🧪 Money Lab</a><a href="compare.html" data-goatcounter-click="nav-compare">📊 Compare accounts</a><a href="faq.html" data-goatcounter-click="nav-faq">❓ FAQ</a><a href="about.html" data-goatcounter-click="nav-about">💡 About us</a><a href="contact.html" data-goatcounter-click="nav-contact">✉️ Contact us</a></nav>
+  <div class="topstats" aria-label="Our progress">
+    <a href="#together" class="ts" data-goatcounter-click="topstat-families" data-goatcounter-title="Top count: families"><span class="tn" id="topFam">19</span> families reached</a>
+    <a href="#visitsH" class="ts" id="topVisitsW" style="display:none" data-goatcounter-click="topstat-visits" data-goatcounter-title="Top count: visits"><span class="tn" id="topVisits"></span> visits</a>
+  </div>
 </header>
 
 <main>
@@ -333,6 +341,7 @@ const GOAL = 1000;
   }
   function show(total){
     document.getElementById('famNum').textContent = fmt(total);
+    document.getElementById('topFam').textContent = fmt(total);
     const ms = milestones(total);
     const reached = ms.filter(x => total >= x);
     const next = ms.find(x => x > total);
@@ -459,7 +468,7 @@ document.getElementById('sendText').addEventListener('click',function(){
   const GC='https://claimitkids.goatcounter.com/counter/';
   const get=p=>fetch(GC+encodeURIComponent(p)+'.json').then(r=>r.ok?r.json():null).then(d=>d&&d.count?(parseInt(String(d.count).replace(/[^0-9]/g,''),10)||0):0).catch(()=>0);
   const sum=ps=>Promise.all(ps.map(get)).then(a=>a.reduce((x,y)=>x+y,0));
-  sum(['/','/compare.html','/learn.html','/faq.html','/about.html','/contact.html']).then(n=>{ if(n>0){ document.getElementById('visitNum').textContent=n.toLocaleString('en-US'); document.getElementById('visitsBox').style.display=''; } });
+  sum(['/','/compare.html','/learn.html','/faq.html','/about.html','/contact.html']).then(n=>{ if(n>0){ document.getElementById('visitNum').textContent=n.toLocaleString('en-US'); document.getElementById('visitsBox').style.display=''; document.getElementById('topVisits').textContent=n.toLocaleString('en-US'); document.getElementById('topVisitsW').style.display=''; } });
   fetch('https://claimitkids.goatcounter.com/counter/video-play.json')
     .then(r => r.ok ? r.json() : null)
     .then(d => { if (d && d.count) { document.getElementById('vplayNum').textContent = d.count; if (String(d.count)==='1') document.getElementById('vplays').lastChild.textContent=' time so far'; document.getElementById('vplays').style.display = ''; } })
