@@ -21,12 +21,12 @@ button{min-height:52px;width:100%;border:4px solid #141414;box-shadow:4px 4px 0 
 <body>
 <div class="wrap">
   <h1>📝 Add paper slips</h1>
-  <p style="margin:0;font-weight:600">For Dave and Diya only. Count the paper slips that say <b>Yes on question 2</b> (claimed with our help), then add them here. They show up in "Together so far" right away.</p>
+  <p style="margin:0;font-weight:600">For Dave and Diya only. Count every paper slip parents sent back, whatever they answered, then add them here. They show up in "Together so far" right away.</p>
   <div class="box">
     <p class="now" id="now">Loading the count…</p>
   </div>
   <form class="box" id="f">
-    <label>How many new paper slips with Yes on question 2?<input name="n" type="number" inputmode="numeric" min="-500" max="500" step="1" required></label>
+    <label>How many new paper slips?<input name="n" type="number" inputmode="numeric" min="-500" max="500" step="1" required></label>
     <label>PIN<input name="pin" type="password" autocomplete="off" required></label>
     <button type="submit">Add to the count</button>
     <p class="msg" id="msg" role="status"></p>
@@ -36,7 +36,7 @@ button{min-height:52px;width:100%;border:4px solid #141414;box-shadow:4px 4px 0 
 <script>
 const URL_='https://energetic-purple-donkey-79.hostingersite.com/count.php';
 const now=document.getElementById('now'),msg=document.getElementById('msg'),f=document.getElementById('f');
-function show(d){ if(d&&typeof d.count==='number'){ now.textContent='Right now: '+d.online+' online + '+(d.paper||0)+' paper = '+d.count+' slips with Yes (plus 1 online slip from before the counter started).'; } }
+function show(d){ if(d&&typeof d.count==='number'){ now.textContent='Right now: '+d.online+' online + '+(d.paper||0)+' paper = '+d.count+' slips (plus 2 online slips from before the counter started).'; } }
 fetch(URL_,{cache:'no-store'}).then(r=>r.json()).then(show).catch(()=>{now.textContent='Could not load the count. Check your internet.';});
 f.addEventListener('submit',function(e){
   e.preventDefault(); msg.textContent='Adding…';

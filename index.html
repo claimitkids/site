@@ -276,7 +276,7 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 <section class="wrap" aria-labelledby="together">
   <div class="panel meter">
     <h2 id="together" style="margin-bottom:6px">Together so far</h2>
-    <div><span class="num" id="famNum">0</span> <span style="font-weight:800;font-size:22px">families claimed with our help</span></div>
+    <div><span class="num" id="famNum">0</span> <span style="font-weight:800;font-size:22px">families reached so far</span></div>
     <div class="bar" role="img" id="bar" aria-label="Progress toward our goal"><div class="fill" id="fill"></div></div>
     <p style="margin:0;font-weight:700">Our goal: <span id="goalNum">1,000</span> families. Counted from parent slips, paper and online.<br><span style="font-weight:600;font-size:15px">Online slips show up right away. Paper slips are added as soon as we collect them.</span></p>
     <p id="slipstats" style="margin:10px 0 0;font-weight:800;display:none">📝 <span id="sOnline">0</span> online slips sent · 🖨️ <span id="sPdf">0</span> paper slips opened to print</p>
@@ -302,10 +302,11 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 </footer>
 
 <script>
-// FAMILIES_CLAIMED = online slips with Yes on question 2 sent BEFORE the instant counter started (GoatCounter /slip-yes showed 1).
-// Everything else is added by the counter at COUNTER_URL (Hostinger): online Yes slips automatically,
-// paper Yes slips by Dave or Diya on add-paper-slips.html with the PIN. GoatCounter still logs online Yes slips as /slip-yes.
-const FAMILIES_CLAIMED = 1;
+// Every parent slip counts, whatever the answers (it's a literacy program).
+// FAMILIES_CLAIMED = online slips sent BEFORE the instant counter counted every slip: 2 sent before the counter started,
+// plus 2 Yes slips the counter already holds are added by COUNTER_URL. (One No slip on Dec 14 was our own test, so it is left out.)
+// From now on COUNTER_URL (Hostinger) adds every online slip automatically, and paper slips are added on add-paper-slips.html with the PIN.
+const FAMILIES_CLAIMED = 2;
 const COUNTER_URL = 'https://energetic-purple-donkey-79.hostingersite.com/count.php';
 const GOAL = 1000;
 (function(){
@@ -329,10 +330,9 @@ const GOAL = 1000;
   if (f) f.addEventListener('submit', function(ev){
     if (f.dataset.sent) return;
     const yes = f.querySelector('input[name="Q2"][value="Yes"]');
-    if (!(yes && yes.checked)) return;
     ev.preventDefault(); f.dataset.sent = '1';
     try { fetch(COUNTER_URL, {method: 'POST', keepalive: true}).catch(() => {}); } catch (e) {}
-    try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: '/slip-yes', title: 'Online slip: claimed with our help', event: false}); } catch (e) {}
+    if (yes && yes.checked) { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: '/slip-yes', title: 'Online slip: claimed with our help', event: false}); } catch (e) {} }
     setTimeout(function(){ f.submit(); }, 600);
   });
 })();
