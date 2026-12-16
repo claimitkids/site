@@ -208,9 +208,48 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 .bub.in.tl::after{left:calc(14% + 2px);border-width:14px 0 0 7px}
 .steps-h{text-align:center;padding:60px 20px 0}
 .steps-h .nbox{position:static;display:inline-block;font-size:16px}
+
+/* ---- Desktop options (mock) ---- */
+@media (min-width:1000px){
+  body.optA,body.optAC{background:#ffd84d radial-gradient(#f0b400 2px,transparent 2.6px) 0 0/18px 18px}
+  body.optA .page,body.optAC .page{max-width:820px;margin:40px auto;background:#fff;border:4px solid #141414;box-shadow:16px 16px 0 #141414;overflow:hidden}
+  body.optC,body.optAC{--rail:1}
+}
+.deco{display:none}
+@media (min-width:1300px){
+  body.optA .deco,body.optAC .deco{display:block;position:fixed;font-family:Bangers,sans-serif;color:#fff;-webkit-text-stroke:3px #141414;paint-order:stroke fill;letter-spacing:2px;pointer-events:none;z-index:0;text-shadow:6px 6px 0 #141414}
+  body.optAC .deco{display:none}
+}
+.rail{display:none}
+@media (min-width:1240px){
+  body.optC .rail,body.optAC .rail{display:block;position:fixed;top:120px;width:200px;z-index:5}
+  body.optC .rail.l,body.optAC .rail.l{left:calc(50% - 410px - 222px)}
+  body.optC .rail.r,body.optAC .rail.r{right:calc(50% - 410px - 222px)}
+  body.optC .page{max-width:820px;margin:0 auto}
+}
+.rail .rbox{background:#fff;border:3px solid #141414;box-shadow:6px 6px 0 #141414;padding:14px;margin-bottom:18px;text-align:center}
+.rail .rt{font-family:Bangers,sans-serif;font-size:24px;letter-spacing:1px;margin:0 0 4px}
+.rail .rn{font-family:Bangers,sans-serif;font-size:54px;line-height:1;color:var(--blue);-webkit-text-stroke:2px #141414;paint-order:stroke fill}
+.rail .rs{font-weight:800;font-size:14px;margin:4px 0 0}
+.rail .rb{display:block;margin-top:12px;padding:10px 6px;border:3px solid #141414;box-shadow:4px 4px 0 #141414;font-family:Bangers,sans-serif;font-size:16px;overflow-wrap:anywhere;letter-spacing:1px;color:#fff;text-decoration:none}
+.rail .rb.red{background:#e02424}.rail .rb.blue{background:#1f5fd6}
+.rail img{width:150px;height:150px;display:block;margin:6px auto}
+.optsw{position:fixed;left:12px;bottom:12px;z-index:9999;background:#141414;color:#fff;padding:8px;border-radius:10px;font:700 13px system-ui;display:flex;gap:6px;align-items:center}
+.optsw button{font:700 13px system-ui;padding:6px 10px;border-radius:6px;border:0;cursor:pointer;background:#fff}
+.optsw button.on{background:#ffd84d}
 </style>
 </head>
-<body>
+<body class="optAC">
+<aside class="rail l" aria-label="Our progress">
+  <div class="rbox"><p class="rt">Together so far</p><div class="rn" id="railFam">19</div><p class="rs">families reached</p><p class="rs" id="railNext" style="font-weight:600"></p></div>
+  <div class="rbox"><p class="rt">Learning with us</p><div class="rn" id="railVis">…</div><p class="rs">website visits</p></div>
+</aside>
+<aside class="rail r" aria-label="Quick links">
+  <div class="rbox"><p class="rt">Parents</p><a class="rb red" href="#slip" onclick="var d=document.querySelector('#slip details.online');if(d)d.open=true;" data-goatcounter-click="rail-slip" data-goatcounter-title="Side rail: fill in the parent slip">✍️ Fill in the parent slip</a><a class="rb blue" href="#ask" onclick="var g=document.getElementById('go');if(g){event.preventDefault();g.click();}" data-goatcounter-click="rail-go-claim" data-goatcounter-title="Side rail: go to trumpaccounts.gov">Go to trumpaccounts.gov →</a></div>
+  <div class="rbox"><p class="rt">Share it!</p><img src="claimitkids-QR.png" alt="QR code for claimitkids.com"><p class="rs">Scan to share with a friend</p></div>
+</aside>
+<div class="page">
+
 
 <header class="wrap" style="padding-top:22px">
   <span class="tag">Financial Literacy Awareness Project for trumpaccounts.gov<br>By the Kids, For the Kids</span>
@@ -379,6 +418,9 @@ button.go{cursor:pointer;margin:0 auto 0 0}
     </div>
   </div>
 </footer>
+</div>
+<script>setInterval(function(){try{var f=document.getElementById('topFam'),v=document.getElementById('topVisits'),n=document.getElementById('nextMs');document.getElementById('railFam').textContent=f.textContent;if(v&&v.textContent)document.getElementById('railVis').textContent=v.textContent;if(n)document.getElementById('railNext').textContent=n.textContent;}catch(e){}},1000);</script>
+
 
 <script>
 // "Together so far" = online parent slip opened + paper slip PDF opened to print (it's a literacy program: looking counts).
