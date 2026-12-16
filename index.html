@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Patrick+Hand&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <!--
   VISIT + TAP COUNTER (privacy-friendly, no cookies, no names).
   Dashboard: https://claimitkids.goatcounter.com
@@ -26,7 +26,7 @@
 :root{--paper:#fdf0d2;--dot:rgba(240,170,60,.28);--ink:#141414;--yel:#ffd23f;--pink:#ff5d8f;--blue:#3a86ff;--green:#2bb673;--soft:#4a4338}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 2.5px,transparent 3px);background-size:22px 22px;color:var(--ink);font:19px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:19px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1040px;margin:0 auto;padding-left:22px;padding-right:22px}
 section{padding:46px 0}
 h1,h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1.5px;line-height:1;margin:0;text-wrap:balance}
@@ -169,6 +169,45 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 .topstats .ts{display:inline-flex;align-items:baseline;gap:6px;padding:4px 12px;border:3px solid #141414;box-shadow:3px 3px 0 #141414;background:#fff;color:#141414;text-decoration:none;font-weight:800;font-size:16px}
 .topstats .ts:first-child{background:var(--yel)}
 .topstats .tn{font-family:Bangers,sans-serif;font-size:24px;letter-spacing:1px;color:var(--blue);-webkit-text-stroke:1px #141414;paint-order:stroke fill}
+
+/* ---- Webtoon read-through layout ---- */
+.wrap{max-width:720px}
+.hero,.watch,.calc,.cards{grid-template-columns:minmax(0,1fr)!important}
+.watch video,.watch .vwrap{max-width:420px}
+.wt{position:relative;max-width:520px;margin:0 auto;padding:110px 20px 80px}
+.wt figure{position:relative;margin:0;width:86%}
+.wt.r figure{margin-left:auto}
+.wt.c figure{margin:0 auto}
+.wt img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border:2px solid #222}
+.wt .lines{position:absolute;inset:0;border:2px solid #222;background:repeating-linear-gradient(0deg,#fff 0 6px,#222 6px 7px,#fff 7px 9px,#555 9px 10px)}
+.bub{position:absolute;z-index:2;background:#fff;border:2px solid #333;border-radius:50%;padding:20px 22px;text-align:center;font-family:'Comic Neue','Comic Sans MS',cursive;font-weight:700;text-transform:uppercase;font-size:clamp(13px,3.4vw,16px);line-height:1.18;color:#141414;display:block}
+.bub b{color:#141414}
+.bub.up{bottom:calc(100% - 26px)}
+.bub.dn{top:calc(100% - 26px)}
+.bub::before,.bub::after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.bub.up::before{bottom:-17px;left:58%;border-width:18px 10px 0 0;border-color:#333 transparent transparent transparent}
+.bub.up::after{bottom:-13px;left:calc(58% + 2px);border-width:14px 7px 0 0;border-color:#fff transparent transparent transparent}
+.bub.dn::before{top:-17px;left:38%;border-width:0 0 18px 10px;border-color:transparent transparent #333 transparent}
+.bub.dn::after{top:-13px;left:calc(38% + 2px);border-width:0 0 14px 7px;border-color:transparent transparent #fff transparent}
+.bub.shout{border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'%3E%3Cpath d='M10 40 L34 34 L28 8 L62 26 L84 2 L100 24 L128 4 L134 28 L172 12 L162 40 L196 46 L168 62 L190 88 L154 84 L150 116 L120 92 L96 118 L84 92 L50 112 L52 86 L6 92 L30 66 L2 56 Z' fill='white' stroke='%23141414' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") center/100% 100% no-repeat;padding:30px 34px}
+.bub.shout::before,.bub.shout::after{display:none}
+.nbox{position:absolute;z-index:2;background:#fff;border:2px solid #222;padding:4px 10px;font-family:'Comic Neue','Comic Sans MS',cursive;font-weight:700;text-transform:uppercase;font-size:13px}
+.sfx{position:absolute;z-index:2;font-family:Bangers,sans-serif;font-size:clamp(26px,7vw,40px);letter-spacing:1px;color:#fff;-webkit-text-stroke:2px #141414;paint-order:stroke fill;transform:rotate(-8deg);pointer-events:none}
+.wt.solo{padding:50px 20px 10px;text-align:center}
+.wt.solo .nbox{position:static;display:inline-block;font-size:15px}
+
+.wt.step{padding:70px 20px 40px}
+.wt.step figure{width:100%}
+.wt.step img{border:0;aspect-ratio:auto;object-fit:contain}
+.wt.step .nbox{left:0;top:-40px;font-size:14px}
+.wt.step .nbox i{font-style:normal;color:#e02424}
+.wt.step .bub{font-size:clamp(12px,3.2vw,15px);padding:18px 16px}
+.bub.in::before{bottom:-17px;left:30%;border-width:18px 10px 0 0;border-color:#333 transparent transparent transparent}
+.bub.in::after{bottom:-13px;left:calc(30% + 2px);border-width:14px 7px 0 0;border-color:#fff transparent transparent transparent}
+.bub.in.tl::before{left:auto;right:auto;left:14%;border-width:18px 0 0 10px}
+.bub.in.tl::after{left:calc(14% + 2px);border-width:14px 0 0 7px}
+.steps-h{text-align:center;padding:60px 20px 0}
+.steps-h .nbox{position:static;display:inline-block;font-size:16px}
 </style>
 </head>
 <body>
@@ -184,6 +223,8 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 </header>
 
 <main>
+<div class="wt l"><figure><img src="img/p1-kitchen.jpg" style="object-position:50% 70%;position:relative" alt="Leo talks to his mom in the kitchen" loading="lazy"><div class="bub up" style="right:-6%;width:62%">Mom! Did you know most kids under 18 already have a Trump Account?</div></figure></div>
+<div class="wt r"><figure><img src="img/p2-mom.jpg" style="object-position:50% 30%;position:relative" alt="Mom looks surprised" loading="lazy"><div class="bub up" style="left:-8%;width:38%">Really?</div><div class="bub up" style="right:-4%;width:58%">Then why is yours just sitting there?</div><div class="bub dn" style="left:-10%;width:64%">Because a parent has to claim it. And it's free!</div><span class="sfx" style="left:6%;top:38%">?!</span></figure></div>
 <section class="wrap hero">
   <div>
     <h1>You have a Trump Account!</h1>
@@ -198,6 +239,18 @@ button.go{cursor:pointer;margin:0 auto 0 0}
   </div>
 </section>
 
+<div class="wt c"><figure><img src="img/p3-leo.jpg" style="object-position:50% 35%;position:relative" alt="Leo smiles" loading="lazy"><span class="nbox" style="left:-4%;top:-14px">Leo has a plan...</span><div class="bub up" style="right:-6%;width:56%">Watch how Mom claims mine...</div><div class="bub dn" style="right:-8%;width:52%">In 10 easy steps!</div></figure></div>
+<div class="steps-h"><span class="nbox">How Mom claims it: 10 steps</span></div>
+<div class="wt step"><figure><span class="nbox">Step 1 of 10: <i>Go to trumpaccounts.gov</i></span><img src="steps/s01.jpg" alt="Step 1 of 10: Go to trumpaccounts.gov" loading="lazy"><div class="bub in tl" style="left:44%;bottom:6%;width:54%">Start at the official government site. Tap <b>"Download the app."</b></div></figure></div>
+<div class="wt step"><figure><span class="nbox">Step 2 of 10: <i>Get the official app</i></span><img src="steps/s02.jpg" alt="Step 2 of 10: Get the official app" loading="lazy"><div class="bub in tl" style="left:44%;bottom:6%;width:54%">Scan the QR code with your phone, or pick <b>App Store</b> or <b>Google Play</b>.</div></figure></div>
+<div class="wt step"><figure><span class="nbox">Step 3 of 10: <i>Check it is the real app</i></span><img src="steps/s03.jpg" alt="Step 3 of 10: Check it is the real app" loading="lazy"><div class="bub in" style="right:-4%;top:4%;width:50%">Look for <b>"Official App"</b> from the U.S. Treasury Department. No copycats!</div></figure></div>
+<div class="wt step"><figure><span class="nbox">Step 4 of 10: <i>Open the app</i></span><img src="steps/s04.jpg" alt="Step 4 of 10: Open the app" loading="lazy"><div class="bub in" style="right:-4%;top:4%;width:50%">A <b>parent or guardian</b> opens the app and starts the claim.</div></figure></div>
+<div class="wt step"><figure><span class="nbox">Step 5 of 10: <i>Verify your identity</i></span><img src="steps/s05.jpg" alt="Step 5 of 10: Verify your identity" loading="lazy"><div class="bub in" style="right:-4%;top:26%;width:50%">Your parent uploads a <b>photo ID</b> and a <b>selfie</b>. Keep it private!</div></figure></div>
+<div class="wt step"><figure><span class="nbox">Step 6 of 10: <i>Add your child</i></span><img src="steps/s06.jpg" alt="Step 6 of 10: Add your child" loading="lazy"><div class="bub in" style="right:-4%;top:26%;width:50%">One child at a time: <b>name</b> and <b>Social Security number</b>.</div></figure></div>
+<div class="wt step"><figure><span class="nbox">Step 7 of 10: <i>Add the birthplace</i></span><img src="steps/s07.jpg" alt="Step 7 of 10: Add the birthplace" loading="lazy"><div class="bub in" style="right:-4%;top:4%;width:50%">Type the hospital and country, just like on the <b>birth certificate</b>.</div></figure></div>
+<div class="wt step"><figure><span class="nbox">Step 8 of 10: <i>Review and sign</i></span><img src="steps/s08.jpg" alt="Step 8 of 10: Review and sign" loading="lazy"><div class="bub in" style="right:-4%;top:4%;width:50%">Check every answer. Then your parent <b>types their name</b> to sign.</div></figure></div>
+<div class="wt step"><figure><span class="nbox">Step 9 of 10: <i>You're all set!</i></span><img src="steps/s09.jpg" alt="Step 9 of 10: You're all set!" loading="lazy"><div class="bub in" style="right:-4%;top:4%;width:50%">Done! Processing usually takes <b>about an hour</b>, up to 3 days.</div></figure></div>
+<div class="wt step"><figure><span class="nbox">Step 10 of 10: <i>Watch for an email</i></span><img src="steps/s10.jpg" alt="Step 10 of 10: Watch for an email" loading="lazy"><div class="bub in" style="right:-4%;top:4%;width:50%">When it arrives, <b>finish claiming</b> the account in the app.</div></figure></div>
 <section class="wrap watch" aria-labelledby="watch">
   <div class="vwrap">
   <video controls playsinline preload="none" poster="video-poster.jpg" src="claim-it-video.mp4" aria-label="Claim It! video, about 2 minutes"></video>
@@ -234,6 +287,7 @@ button.go{cursor:pointer;margin:0 auto 0 0}
   </div>
 </section>
 
+<div class="wt l"><figure><img src="img/p4-study.jpg" style="object-position:50% 75%;position:relative" alt="Maya, Leo and Mom in the study room" loading="lazy"><div class="bub up" style="left:-6%;width:44%">Can I have one too?</div><div class="bub up" style="right:-14%;width:56%">Yes! Text me the link. I'll do yours next.</div></figure></div>
 <section class="wrap" aria-labelledby="ask">
   <div class="panel ask">
     <h2 id="ask">Ask your parent!</h2>
@@ -249,6 +303,7 @@ button.go{cursor:pointer;margin:0 auto 0 0}
   </div>
 </section>
 
+<div class="wt r"><figure><img src="img/p5-maya.jpg" style="object-position:50% 40%;position:relative" alt="Maya wonders" loading="lazy"><div class="bub up" style="left:-10%;width:32%">So...</div><div class="bub up" style="right:-4%;width:58%">What could be in my account?</div></figure></div>
 <section class="wrap" aria-labelledby="what">
   <h2 id="what">What could be in it?</h2>
   <div class="cards">
@@ -262,6 +317,7 @@ button.go{cursor:pointer;margin:0 auto 0 0}
   <p class="fine">Gifts change over time and depend on your age. Updated December 2026.</p>
 </section>
 
+<div class="wt solo"><span class="nbox">Meanwhile, Leo does the math...</span></div>
 <section class="wrap" aria-labelledby="futureH">
     <h2 id="futureH">See your future money</h2>
     <div class="calc">
@@ -286,6 +342,7 @@ button.go{cursor:pointer;margin:0 auto 0 0}
     </div>
   </section>
 
+<div class="wt c"><figure><img src="img/p6-claimed.jpg" style="object-position:50% 70%;position:relative" alt="Leo, Maya and Mom celebrate: account claimed" loading="lazy"><div class="bub up shout" style="left:-6%;width:46%">Claimed!!</div><div class="bub up shout" style="right:-6%;width:54%">Let's go tell our friends!</div><div class="bub dn" style="left:-4%;width:60%">Every family we reach counts!</div><span class="sfx" style="right:4%;top:42%">YAY!</span></figure></div>
 <section class="wrap" aria-labelledby="together">
   <div class="panel meter">
     <h2 id="together" style="margin-bottom:6px">Together so far</h2>
