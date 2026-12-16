@@ -38,3 +38,8 @@ Total shown = `FAMILIES_CLAIMED` (in index.html) + online slips with **Yes** on 
 - `faq.html`: frequently asked questions (keep answers matching trumpaccounts.gov)
 - `contact.html`: Contact us page (email link + form to contact@claimitkids.com)
 - `CNAME`: tells GitHub Pages to use claimitkids.com
+
+## Counting families (updated Dec 16)
+- "Together so far" = FAMILIES_CLAIMED in index.html (1 online Yes slip sent before the counter) + count.php's count (online Yes slips + paper Yes slips).
+- Paper slips: Dave or Diya open claimitkids.com/add-paper-slips.html, type how many new paper slips said Yes on question 2, and the PIN set in count.php on Hostinger.
+- Under the meter: online slips sent (GoatCounter slip-online-submit) and paper slip PDF opens (slip-open-pdf + slip-download-pdf). Footer visits = GoatCounter visits to all six pages. GoatCounter numbers can lag the dashboard by a few hours.
