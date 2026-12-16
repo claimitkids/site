@@ -160,6 +160,11 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 .ckpop .cont{background:#1f5fd6}
 .ckpop .pb:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #141414}
 .ckpop .x{position:absolute;top:4px;right:8px;background:none;border:0;font-size:24px;font-weight:800;cursor:pointer;color:#141414;line-height:1}
+.meter .ms{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.meter .chip{border:3px solid #141414;padding:3px 10px;font-weight:900;background:#fff;opacity:.55}
+.meter .chip.nx{opacity:1;border-style:dashed}
+.meter .chip.on{opacity:1;background:var(--yel);box-shadow:3px 3px 0 #141414}
+.meter .cheer{margin:0 0 10px;font-family:Bangers,sans-serif;font-size:28px;letter-spacing:1px;color:#e02424}
 </style>
 </head>
 <body>
@@ -278,8 +283,19 @@ button.go{cursor:pointer;margin:0 auto 0 0}
     <h2 id="together" style="margin-bottom:6px">Together so far</h2>
     <div><span class="num" id="famNum">0</span> <span style="font-weight:800;font-size:22px">families reached so far</span></div>
     <div class="bar" role="img" id="bar" aria-label="Progress toward our goal"><div class="fill" id="fill"></div></div>
-    <p style="margin:0;font-weight:700">Our goal: <span id="goalNum">1,000</span> families. Counted from parent slips, paper and online.<br><span style="font-weight:600;font-size:15px">Online slips show up right away. Paper slips are added as soon as we collect them.</span></p>
-    <p id="slipstats" style="margin:10px 0 0;font-weight:800;display:none">📝 <span id="sOnline">0</span> online slips sent · 🖨️ <span id="sPdf">0</span> paper slips opened to print</p>
+    <p id="nextMs" style="margin:0 0 8px;font-weight:800"></p>
+    <div class="ms" id="ms" aria-label="Milestones"></div>
+    <p id="cheer" class="cheer" style="display:none"></p>
+    <p style="margin:0;font-weight:700">Our goal: <span id="goalNum">1,000</span>+ families, and we won't stop there! Counted each time a family opens the parent slip, online or to print.</p>
+
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="visitsH" id="visitsBox" style="display:none">
+  <div class="panel meter" style="background:#eaf7ff">
+    <h2 id="visitsH" style="margin-bottom:6px">Learning with us</h2>
+    <div><span class="num" id="visitNum">…</span> <span style="font-weight:800;font-size:22px">visits to our website so far</span></div>
+    <p style="margin:10px 0 0;font-weight:600;font-size:15px">The website counts visits and button taps only, with no cookies. The parent slip asks for a phone number and optional initials, never a child's name.</p>
   </div>
 </section>
 </main>
@@ -295,36 +311,59 @@ button.go{cursor:pointer;margin:0 auto 0 0}
     </div>
     <div>
       <p class="safe">🛡️ Stay safe: Never share your Social Security number with anyone who calls, texts or emails you.</p>
-      <p id="visits" style="font-size:20px;font-weight:900;margin:0 0 6px;display:none">👀 <span id="visitNum"></span> visits to our website so far</p>
-      <p style="font-size:15px;opacity:.9">The website counts visits and button taps only, with no cookies. The parent slip asks for a phone number and optional initials, never a child's name.</p>
     </div>
   </div>
 </footer>
 
 <script>
-// Every parent slip counts, whatever the answers (it's a literacy program).
-// FAMILIES_CLAIMED = online slips sent BEFORE the instant counter counted every slip: 2 sent before the counter started,
-// plus 2 Yes slips the counter already holds are added by COUNTER_URL. (One No slip on Dec 14 was our own test, so it is left out.)
-// From now on COUNTER_URL (Hostinger) adds every online slip automatically, and paper slips are added on add-paper-slips.html with the PIN.
-const FAMILIES_CLAIMED = 2;
+// "Together so far" = online parent slip opened + paper slip PDF opened to print (it's a literacy program: looking counts).
+// Counts from BEFORE the instant counter tracked them (GoatCounter, Dec 16): 14 online slip opens, 5 PDF opens.
+// The full breakdown (opened, sent, PDF, paper returned) is on add-paper-slips.html for Dave and Diya's final count.
+const OPENS_BEFORE = 14;
+const PDF_BEFORE = 5;
 const COUNTER_URL = 'https://energetic-purple-donkey-79.hostingersite.com/count.php';
 const GOAL = 1000;
 (function(){
   const fmt = n => Number(n).toLocaleString('en-US');
+  // Milestones: no cap. After 100,000 the next one is every extra 100,000.
+  function milestones(total){
+    const m = [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
+    while (m[m.length - 1] <= total) m.push(m[m.length - 1] + 100000);
+    return m;
+  }
   function show(total){
     document.getElementById('famNum').textContent = fmt(total);
-    const pct = Math.max(0, Math.min(100, GOAL ? total / GOAL * 100 : 0));
+    const ms = milestones(total);
+    const reached = ms.filter(x => total >= x);
+    const next = ms.find(x => x > total);
+    const prev = reached.length ? reached[reached.length - 1] : 0;
+    const pct = Math.max(0, Math.min(100, (total - prev) / (next - prev) * 100));
     document.getElementById('fill').style.width = pct + '%';
-    document.getElementById('bar').setAttribute('aria-label', fmt(total) + ' of ' + fmt(GOAL) + ' families');
+    document.getElementById('bar').setAttribute('aria-label', fmt(total) + ' families. Next milestone ' + fmt(next));
+    document.getElementById('nextMs').textContent = 'Next milestone: ' + fmt(next) + ' families (' + fmt(next - total) + ' to go)';
+    const show = ms.filter(x => x <= Math.max(next, 1000));
+    document.getElementById('ms').innerHTML = show.map(x => '<span class="chip' + (total >= x ? ' on' : (x === next ? ' nx' : '')) + '">' + (total >= x ? '🏅 ' : '') + fmt(x) + '</span>').join('');
+    const c = document.getElementById('cheer');
+    if (prev) { c.textContent = '🎉 We reached ' + fmt(prev) + ' families together!'; c.style.display = ''; } else { c.style.display = 'none'; }
   }
   document.getElementById('goalNum').textContent = fmt(GOAL);
-  show(FAMILIES_CLAIMED);
+  function apply(d){
+    const opens = OPENS_BEFORE + ((d && d.opens) || 0);
+    const pdf = PDF_BEFORE + ((d && d.pdf) || 0);
+    show(opens + pdf);
+  }
+  apply(null);
   try {
     fetch(COUNTER_URL, {cache: 'no-store'})
       .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d && typeof d.count === 'number' && d.count > 0) show(FAMILIES_CLAIMED + d.count); })
+      .then(d => { if (d && typeof d.count === 'number') apply(d); })
       .catch(() => {});
   } catch (e) {}
+  // Opening the online slip counts (once per visit).
+  const det = document.querySelector('#slip details.online');
+  if (det) det.addEventListener('toggle', function(){ if (!det.open || det.dataset.counted) return; det.dataset.counted = '1'; try { const fd = new FormData(); fd.append('action','open'); fetch(COUNTER_URL, {method: 'POST', body: fd, keepalive: true}).then(r => r.json()).then(d => { if (d && typeof d.count === 'number') apply(d); }).catch(() => {}); } catch (e) {} });
+  // Opening the paper slip PDF counts too.
+  document.querySelectorAll('a[href$="Parent-Verification-Slip.pdf"]').forEach(function(a){ a.addEventListener('click', function(){ try { const fd = new FormData(); fd.append('action','pdf'); fetch(COUNTER_URL, {method: 'POST', body: fd, keepalive: true}).then(r => r.json()).then(d => { if (d && typeof d.count === 'number') apply(d); }).catch(() => {}); } catch (e) {} }); });
   // When a parent sends the online slip with Yes on question 2, count it before the form goes to FormSubmit.
   const f = document.getElementById('oform');
   if (f) f.addEventListener('submit', function(ev){
@@ -420,8 +459,7 @@ document.getElementById('sendText').addEventListener('click',function(){
   const GC='https://claimitkids.goatcounter.com/counter/';
   const get=p=>fetch(GC+encodeURIComponent(p)+'.json').then(r=>r.ok?r.json():null).then(d=>d&&d.count?(parseInt(String(d.count).replace(/[^0-9]/g,''),10)||0):0).catch(()=>0);
   const sum=ps=>Promise.all(ps.map(get)).then(a=>a.reduce((x,y)=>x+y,0));
-  sum(['/','/compare.html','/learn.html','/faq.html','/about.html','/contact.html']).then(n=>{ if(n>0){ document.getElementById('visitNum').textContent=n.toLocaleString('en-US'); document.getElementById('visits').style.display=''; } });
-  Promise.all([get('slip-online-submit'),sum(['slip-open-pdf','slip-download-pdf'])]).then(([o,p])=>{ if(o+p>0){ document.getElementById('sOnline').textContent=o; document.getElementById('sPdf').textContent=p; document.getElementById('slipstats').style.display=''; } });
+  sum(['/','/compare.html','/learn.html','/faq.html','/about.html','/contact.html']).then(n=>{ if(n>0){ document.getElementById('visitNum').textContent=n.toLocaleString('en-US'); document.getElementById('visitsBox').style.display=''; } });
   fetch('https://claimitkids.goatcounter.com/counter/video-play.json')
     .then(r => r.ok ? r.json() : null)
     .then(d => { if (d && d.count) { document.getElementById('vplayNum').textContent = d.count; if (String(d.count)==='1') document.getElementById('vplays').lastChild.textContent=' time so far'; document.getElementById('vplays').style.display = ''; } })
