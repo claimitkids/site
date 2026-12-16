@@ -370,11 +370,12 @@ button.go{cursor:pointer;margin:0 auto 0 0}
         <div class="ctl"><label>Average yearly growth (not guaranteed)</label><div class="seg" id="rate"></div></div>
       </div>
       <div>
-        <p style="margin:0 0 6px">At age 65, left untouched:</p>
+        <p style="margin:0 0 6px">At age 18:</p>
         <div class="result" id="big">$0</div>
         <p id="putin" style="margin:8px 0 18px"></p>
         <div class="cbars" id="bars" role="img" aria-live="polite"></div>
         <div class="ages" id="ages"></div>
+        <p id="at65" style="margin:6px 0 0;font-weight:700"></p>
         <p class="fine">Family deposits can be made until the year before you turn 18. Then the account works like your own retirement account (IRA) and keeps growing. Examples, not promises: investments can go down. Withdrawals before 59½ usually owe tax and a penalty. The $1,000 Treasury deposit is for kids born 2025–2028. The $250 is a charity gift for some kids in certain lower-income families. Neither counts toward the $5,000 yearly limit; family, friend and employer money does.</p>
       </div>
     </div>
@@ -524,29 +525,35 @@ const GOAL = 1000;
   function setAge(a) { state.age = a; ageIn.value = a; document.getElementById('agev').textContent = a; }
   ageIn.addEventListener('input', () => { state.age = +ageIn.value; document.getElementById('agev').textContent = state.age; calc(); });
   // Family, friend and employer money shares one $5,000 yearly limit; the family gift uses part of the first year's room.
-  function run(target) {
-    const r = state.rate / 12; let b = state.seed + state.gift, put = state.seed + state.gift, room = LIMIT - state.gift, skipped = false;
+  function run(target, rate) {
+    // Family, friend and employer money shares one $5,000 limit per year (counted in 12-month years from the start age).
+    // Year 1: the family gift uses part of the room, then monthly deposits fill the rest. Every later year: monthly deposits up to $5,000.
+    const r = rate / 12; let b = state.seed + state.gift, put = state.seed + state.gift, room = LIMIT - state.gift, y1 = 0;
     for (let m = state.age * 12; m < target * 12; m++) {
-      if ((m - state.age * 12) % 12 === 0 && m !== state.age * 12) room = LIMIT;
-      if (m < 204) { const d = Math.min(state.monthly, Math.max(0, room)); if (d < state.monthly) skipped = true; b += d; put += d; room -= d; }
+      const k = m - state.age * 12;
+      if (k % 12 === 0 && k !== 0) room = LIMIT;
+      if (m < 204) { const d = Math.min(state.monthly, Math.max(0, room)); b += d; put += d; room -= d; if (k < 12) y1 += d; }
       b *= 1 + r;
     }
-    return {b, put, skipped};
+    return {b, put, y1};
   }
-  const valueAt = t => run(t).b;
   function calc() {
-    const ages = [18, 25, 45, 65], vals = ages.map(valueAt), max = Math.max(...vals, 1);
-    const fin = run(65), put = fin.put;
+    const rates = [0.04, 0.07, 0.10], vals = rates.map(rt => run(18, rt).b), max = Math.max(...vals, 1);
+    const fin = run(18, state.rate);
     const note = document.getElementById('moNote');
-    note.textContent = fin.skipped
-      ? 'Limit reached: the family gift plus the monthly amount would go over $5,000 in the first year, so the calculator stops that year\'s deposits at $5,000.'
-      : 'Family, friends and employers together can add up to $5,000 a year (about $416 a month). The family gift counts toward that $5,000 in the first year.';
-    note.style.fontWeight = fin.skipped ? '700' : '';
-    document.getElementById('big').textContent = money(vals[3]);
-    document.getElementById('putin').textContent = 'Money put in: ' + money(put) + '. The rest is growth over time.';
-    document.getElementById('bars').innerHTML = vals.map((v, i) => `<div class="cbar${i===3?' top':''}"><span>${money(v)}</span><i style="height:${Math.max(2, v/max*80)}%"></i></div>`).join('');
-    document.getElementById('bars').setAttribute('aria-label', ages.map((a, i) => 'Age ' + a + ': ' + money(vals[i])).join(', '));
-    document.getElementById('ages').innerHTML = ages.map(a => `<b>Age ${a}</b>`).join('');
+    const yearsLeft = Math.max(0, 18 - state.age);
+    let msg;
+    if (state.gift >= LIMIT) msg = 'The $5,000 family gift fills the first year, so monthly deposits start the next year.';
+    else if (state.monthly > 0 && fin.y1 < state.monthly * 12) msg = 'First year: ' + money(state.gift) + ' gift + ' + money(fin.y1) + ' monthly = $5,000 (the yearly limit). After that, ' + money(state.monthly) + ' a month continues every year.';
+    else msg = 'Family, friends and employers together can add up to $5,000 a year (about $416 a month). The family gift counts toward that $5,000 in the first year.';
+    if (yearsLeft <= 1 && state.gift >= LIMIT) msg = 'The $5,000 family gift fills the only year left before 18.';
+    note.textContent = msg; note.style.fontWeight = '700';
+    document.getElementById('big').textContent = money(fin.b);
+    document.getElementById('putin').textContent = 'Money put in by 18: ' + money(fin.put) + '. The rest is growth.';
+    document.getElementById('bars').innerHTML = vals.map((v, i) => `<div class="cbar${rates[i]===state.rate?' top':''}"><span>${money(v)}</span><i style="height:${Math.max(2, v/max*80)}%"></i></div>`).join('');
+    document.getElementById('bars').setAttribute('aria-label', 'At age 18: ' + rates.map((rt, i) => Math.round(rt*100) + '% growth ' + money(vals[i])).join(', '));
+    document.getElementById('ages').innerHTML = rates.map(rt => `<b>${Math.round(rt*100)}% a year</b>`).join('');
+    document.getElementById('at65').textContent = 'Left untouched until 65 at ' + Math.round(state.rate*100) + '%: ' + money(run(65, state.rate).b);
   }
   calc();
 
