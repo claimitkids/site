@@ -47,3 +47,4 @@ Total shown = `FAMILIES_CLAIMED` (in index.html) + online slips with **Yes** on 
 
 ## Money Lab (Dec 16)
 - learn.html is now edited directly (customizable time machine and race). The old build_learn.py generator is out of date; do not rerun it.
+- pledges.html ("Who pledged?") is built by /home/claude/pages/build_pledges.py (Maya asks, Leo answers; facts checked Dec 17, 2026).
