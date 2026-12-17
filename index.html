@@ -532,7 +532,7 @@ const GOAL = 1000;
     for (let m = state.age * 12; m < target * 12; m++) {
       const k = m - state.age * 12;
       if (k % 12 === 0 && k !== 0) room = LIMIT;
-      if (m < 204) { const d = Math.min(state.monthly, Math.max(0, room)); b += d; put += d; room -= d; if (k < 12) y1 += d; }
+      if (m < 216) { const d = Math.min(state.monthly, Math.max(0, room)); b += d; put += d; room -= d; if (k < 12) y1 += d; }
       b *= 1 + r;
     }
     return {b, put, y1};
