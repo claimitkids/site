@@ -44,3 +44,6 @@ Total shown = `FAMILIES_CLAIMED` (in index.html) + online slips with **Yes** on 
 - Counted instantly by count.php on Hostinger (energetic-purple-donkey-79.hostingersite.com/count.php), plus the numbers from before it started (OPENS_BEFORE, PDF_BEFORE in index.html).
 - Milestones 100, 250, 500, 1,000, 2,500 ... appear automatically.
 - The full breakdown (opened, sent, PDF, paper slips submitted, visits, video plays) is for Dave and Diya's printed Project Count Sheet, filled from the GoatCounter dashboard and the paper slips they collect. It is not on the website.
+
+## Money Lab (Dec 16)
+- learn.html is now edited directly (customizable time machine and race). The old build_learn.py generator is out of date; do not rerun it.
