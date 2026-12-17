@@ -125,6 +125,15 @@ input[type=range]{width:100%;accent-color:#2bb673;height:28px;padding:0;border:0
 @keyframes conf{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
 @media(max-width:640px){.flips{grid-template-columns:1fr}.flip{height:400px}.tmrow{gap:14px;align-items:flex-start}.jar{width:72px;height:104px}.chips button{padding:3px 9px}.racer{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.coins{display:none}}
+.play{display:flex;flex-wrap:wrap;gap:12px 18px;margin:12px 0 14px}
+.play label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:15px}
+.mny{display:inline-flex;align-items:center;gap:4px;border:3px solid #141414;background:#fff;padding:4px 8px;box-shadow:3px 3px 0 #141414;font-weight:900}
+.mny input{border:0;outline:0;font:inherit;font-size:20px;width:7ch;background:transparent}
+.ain{width:3.2em;-moz-appearance:textfield;font:inherit;font-weight:900;font-size:17px;border:2px solid #141414;padding:1px 4px;text-align:center;background:#fff}
+.ain::-webkit-inner-spin-button,.ain::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.explain{background:#eaf7ff;border:3px solid #141414;padding:10px 12px;font-weight:600;margin:14px 0 0}
+.rcwarn{color:#c1121f;font-weight:800;margin:8px 0 0}
+.take ul{margin:6px 0 0;padding-left:20px}
 </style>
 </head>
 <body>
@@ -143,34 +152,46 @@ input[type=range]{width:100%;accent-color:#2bb673;height:28px;padding:0;border:0
   <section class="panel stop reveal" id="time">
     <span class="num">1</span>
     <h2>Your superpower is time</h2>
-    <p>When you start matters more than how much you have. Put <b>$1,000</b> in a stock market index fund at birth, never touch it, and assume it grows <b>8% a year</b> (an example, not a promise). Drag the slider and watch it grow.</p>
+    <p>Pick an amount to put in once, a growth rate and an age. Then watch it grow. (Examples, not promises: real investments go up and down.)</p>
+    <div class="play">
+      <label>Put in once <span class="mny"><span>$</span><input type="number" id="tmAmt" min="1" max="1000000" step="1" value="1000" inputmode="numeric"></span></label>
+      <label>At age <span class="mny"><input type="number" id="tmStart" min="0" max="80" step="1" value="0" inputmode="numeric"></span></label>
+      <label>Growth a year <span class="mny"><input type="number" id="tmRate" min="0" max="20" step="0.5" value="8" inputmode="decimal"><span>%</span></span></label>
+    </div>
     <div class="tm">
-      <label for="age" class="tml">Your age: <b id="ageOut">18</b></label>
-      <input type="range" id="age" min="0" max="60" value="18" step="1" aria-describedby="tmVal">
+      <label for="age" class="tml">See it at age: <b id="ageOut">18</b></label>
+      <input type="range" id="age" min="0" max="80" value="18" step="1" aria-describedby="tmVal">
       <div class="tmrow">
         <div class="jar" aria-hidden="true"><div class="fill" id="jarFill"></div><span class="jarcoin">🪙</span></div>
         <div>
           <div class="big" id="tmVal">$3,996</div>
           <div class="tmnote" id="tmNote">High school graduation</div>
           <div class="chips">
-            <button type="button" data-a="0">Birth</button><button type="button" data-a="18">18</button><button type="button" data-a="30">30</button><button type="button" data-a="60">60</button>
+            <button type="button" data-a="18">18</button><button type="button" data-a="30">30</button><button type="button" data-a="50">50</button><button type="button" data-a="65">65</button>
           </div>
         </div>
       </div>
     </div>
+    <p class="explain" id="tmExplain"></p>
     <p class="take"><b>Takeaway:</b> you don't need to be rich to build wealth. Compound growth means your money earns money, and then that money earns money too.</p>
   </section>
 
   <section class="panel stop reveal" id="race">
     <span class="num">2</span>
     <h2>The teen vs. adult race</h2>
-    <p>Two savers put away <b>$25 a month</b>, growing 8% a year. Who has more at age 40? Make a guess, then press Race.</p>
-    <div class="racers">
-      <div class="racer"><div class="who">🧒 Student A</div><div class="what">Saves from 13 to 18, then stops<br><b>Puts in $1,500</b></div><div class="track"><div class="bar a" id="barA"></div></div><div class="score" id="scoreA">$0</div></div>
-      <div class="racer"><div class="who">🧑 Student B</div><div class="what">Waits, then saves from 30 to 40<br><b>Puts in $3,000</b></div><div class="track"><div class="bar b" id="barB"></div></div><div class="score" id="scoreB">$0</div></div>
+    <p>Two savers put the same amount away every month. One starts as a teen, one starts later. Change any number, make a guess, then press Race.</p>
+    <div class="play">
+      <label>Each month <span class="mny"><span>$</span><input type="number" id="rcAmt" min="1" max="10000" step="1" value="25" inputmode="numeric"></span></label>
+      <label>Growth a year <span class="mny"><input type="number" id="rcRate" min="0" max="20" step="0.5" value="8" inputmode="decimal"><span>%</span></span></label>
+      <label>Race to age <span class="mny"><input type="number" id="rcEnd" min="15" max="90" step="1" value="40" inputmode="numeric"></span></label>
     </div>
+    <div class="racers">
+      <div class="racer"><div class="who">🧒 Student A</div><div class="what">Saves from age <input class="ain" type="number" id="aS" min="0" max="89" value="13" aria-label="Student A starts at age"> to <input class="ain" type="number" id="aE" min="1" max="90" value="18" aria-label="Student A stops at age">, then stops<br><b id="aPut">Puts in $1,500</b></div><div class="track"><div class="bar a" id="barA"></div></div><div class="score" id="scoreA">$0</div></div>
+      <div class="racer"><div class="who">🧑 Student B</div><div class="what">Waits, then saves from age <input class="ain" type="number" id="bS" min="0" max="89" value="30" aria-label="Student B starts at age"> to <input class="ain" type="number" id="bE" min="1" max="90" value="40" aria-label="Student B stops at age"><br><b id="bPut">Puts in $3,000</b></div><div class="track"><div class="bar b" id="barB"></div></div><div class="score" id="scoreB">$0</div></div>
+    </div>
+    <p class="rcwarn" id="rcWarn" hidden></p>
     <button type="button" class="go" id="raceBtn" data-goatcounter-click="lab-race">🏁 Race to age 40!</button>
-    <p class="take" id="raceTake" hidden><b>Student A wins</b> with about <b>$10,600</b>, more than double Student B's <b>$4,600</b>, after putting in half as much. Starting early gives money extra years to snowball.</p>
+    <div class="take" id="raceTake" hidden></div>
   </section>
 
   <section class="panel stop reveal" id="save">
@@ -239,22 +260,51 @@ function countTo(el,to,ms){if(reduce){el.textContent=fmt(to);return;}var from=pa
 try{var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,to=+el.dataset.to;
  if(reduce){el.textContent=to;}else{var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st);})(t0);}
  so.unobserve(el);}});},{threshold:.5});document.querySelectorAll('.snum').forEach(function(el){so.observe(el);});}catch(e){document.querySelectorAll('.snum').forEach(function(el){el.textContent=el.dataset.to;});}
-// time machine
+// time machine (customizable)
 var age=document.getElementById('age'),ageOut=document.getElementById('ageOut'),val=document.getElementById('tmVal'),note=document.getElementById('tmNote'),fill=document.getElementById('jarFill');
-var notes={0:'Birth',18:'High school graduation',30:'Early career',60:'Around retirement'};
-function tm(){var a=+age.value,v=1000*Math.pow(1.08,a);ageOut.textContent=a;countTo(val,v,600);
- note.textContent=notes[a]||(a<18?'Still growing up':a<30?'Young adult':'Grown-up years');
- fill.style.height=Math.max(6,Math.min(100,Math.log(v/1000)/Math.log(101.26)*100))+'%';}
-age.addEventListener('input',tm);
-document.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){age.value=b.dataset.a;tm();};});
+var tmAmt=document.getElementById('tmAmt'),tmStart=document.getElementById('tmStart'),tmRate=document.getElementById('tmRate');
+var notes={0:'Birth',18:'High school graduation',30:'Early career',50:'Middle of a career',65:'Around retirement'};
+function num(el,d,lo,hi){var v=parseFloat(el.value);if(!isFinite(v))v=d;return Math.min(hi,Math.max(lo,v));}
+function pct(r){return (Math.round(r*10)/10)+'%';}
+function tm(){var P=num(tmAmt,1000,0,1e7),s0=Math.round(num(tmStart,0,0,80)),r=num(tmRate,8,0,30)/100;
+ if(+age.value<s0)age.value=s0;age.min=0;var a=+age.value,yrs=Math.max(0,a-s0),mult=Math.pow(1+r,yrs),v=P*mult;ageOut.textContent=a;countTo(val,v,500);
+ note.textContent=a<s0?'Before you put it in':(notes[a]||(a<18?'Still growing up':a<30?'Young adult':a<65?'Grown-up years':'Retirement years'));
+ fill.style.height=Math.max(6,Math.min(100,(mult-1)/Math.max(1,Math.pow(1+r,80-s0)-1)*100))+'%';
+ var dbl=r>0?72/(r*100):0,growth=(mult-1)*100;
+ document.getElementById('tmExplain').innerHTML=yrs===0?'Pick an age after '+s0+' to see it grow.':
+  'At <b>'+pct(r*100)+'</b> a year for <b>'+yrs+' years</b>, every $1 becomes <b>$'+mult.toFixed(2)+'</b>. That is <b>'+Math.round(growth).toLocaleString('en-US')+'% growth in total</b>, even though each year only adds '+pct(r*100)+'. '+
+  (r>0?'Money doubles about every <b>'+(Math.round(dbl*10)/10)+' years</b> (72 ÷ '+(Math.round(r*1000)/10)+'), so it doubles about <b>'+(Math.round(yrs/dbl*10)/10)+' times</b>. ':'')+
+  'Your <b>'+fmt(P)+'</b> becomes <b>'+fmt(v)+'</b>: '+fmt(v-P)+' of that is growth.';}
+[age,tmAmt,tmStart,tmRate].forEach(function(el){el.addEventListener('input',tm);});
+document.querySelectorAll('#time .chips button').forEach(function(b){b.onclick=function(){age.value=b.dataset.a;tm();};});
 val.dataset.v=3996;tm();
-// race (monthly compounding at 8%/12, $25 deposited each month)
-function bal(s,stop,end){var b=0;for(var m=0;m<(end-s)*12;m++){b*=1+0.08/12;if(s+m/12<stop)b+=25;}return b;}
-var A=bal(13,18,40),B=bal(30,40,40);
-document.getElementById('raceBtn').onclick=function(){var bA=document.getElementById('barA'),bB=document.getElementById('barB');
- bA.style.width='0';bB.style.width='0';document.getElementById('scoreA').dataset.v=0;document.getElementById('scoreB').dataset.v=0;
- setTimeout(function(){bA.style.width='96%';bB.style.width=(96*B/A)+'%';countTo(document.getElementById('scoreA'),A,2400);countTo(document.getElementById('scoreB'),B,2400);},60);
- setTimeout(function(){document.getElementById('raceTake').hidden=false;confetti();},reduce?0:2500);};
+// race (customizable; monthly compounding, deposit at the start of each month while saving)
+function bal(s,stop,end,amt,r){var b=0;for(var m=0;m<(end-s)*12;m++){if(s+m/12<stop)b+=amt;b*=1+r/12;}return b;}
+var rc={amt:document.getElementById('rcAmt'),rate:document.getElementById('rcRate'),end:document.getElementById('rcEnd'),aS:document.getElementById('aS'),aE:document.getElementById('aE'),bS:document.getElementById('bS'),bE:document.getElementById('bE')};
+function rcVals(){var end=Math.round(num(rc.end,40,15,90));var o={amt:num(rc.amt,25,0,1e5),r:num(rc.rate,8,0,30)/100,end:end,
+ aS:Math.round(num(rc.aS,13,0,89)),aE:Math.round(num(rc.aE,18,0,90)),bS:Math.round(num(rc.bS,30,0,89)),bE:Math.round(num(rc.bE,40,0,90))};
+ o.aE=Math.min(o.aE,end);o.bE=Math.min(o.bE,end);o.aY=Math.max(0,o.aE-o.aS);o.bY=Math.max(0,o.bE-o.bS);return o;}
+function rcPrep(){var o=rcVals();document.getElementById('aPut').textContent='Puts in '+fmt(o.amt*12*o.aY);document.getElementById('bPut').textContent='Puts in '+fmt(o.amt*12*o.bY);
+ document.getElementById('raceBtn').textContent='🏁 Race to age '+o.end+'!';var w=document.getElementById('rcWarn'),bad=[];
+ if(o.aS>=o.aE)bad.push('Student A must stop after starting.');if(o.bS>=o.bE)bad.push('Student B must stop after starting.');
+ if(o.aS>=o.end||o.bS>=o.end)bad.push('Both students must start before the finish age.');
+ w.hidden=!bad.length;w.textContent=bad.join(' ');document.getElementById('raceBtn').disabled=!!bad.length;
+ document.getElementById('raceTake').hidden=true;document.getElementById('barA').style.width='0';document.getElementById('barB').style.width='0';
+ ['scoreA','scoreB'].forEach(function(id){var e=document.getElementById(id);e.textContent='$0';e.dataset.v=0;});return o;}
+Object.keys(rc).forEach(function(k){rc[k].addEventListener('input',rcPrep);});rcPrep();
+document.getElementById('raceBtn').onclick=function(){var o=rcPrep();if(document.getElementById('raceBtn').disabled)return;
+ var A=bal(o.aS,o.aE,o.end,o.amt,o.r),B=bal(o.bS,o.bE,o.end,o.amt,o.r),pA=o.amt*12*o.aY,pB=o.amt*12*o.bY,M=Math.max(A,B,1);
+ var bA=document.getElementById('barA'),bB=document.getElementById('barB');
+ setTimeout(function(){bA.style.width=(96*A/M)+'%';bB.style.width=(96*B/M)+'%';countTo(document.getElementById('scoreA'),A,2400);countTo(document.getElementById('scoreB'),B,2400);},60);
+ setTimeout(function(){var t=document.getElementById('raceTake'),win=A>=B?'A':'B',W=Math.max(A,B),L=Math.min(A,B);
+  var head=Math.abs(A-B)<1?'<b>It\'s a tie!</b>':'<b>Student '+win+' wins</b> with <b>'+fmt(W)+'</b>, '+(L>0?(W/L).toFixed(1)+' times':'far more than')+' Student '+(win==='A'?'B':'A')+'\'s <b>'+fmt(L)+'</b>.';
+  var yA=o.end-o.aS,yB=o.end-o.bS,gA=A-pA,gB=B-pB;
+  t.innerHTML=head+'<ul>'+
+   '<li>Student A put in <b>'+fmt(pA)+'</b> and earned <b>'+fmt(gA)+'</b> of growth'+(pA>0?' ('+Math.round(gA/pA*100).toLocaleString('en-US')+'% on top of what was saved)':'')+'.</li>'+
+   '<li>Student B put in <b>'+fmt(pB)+'</b> and earned <b>'+fmt(gB)+'</b> of growth'+(pB>0?' ('+Math.round(gB/pB*100).toLocaleString('en-US')+'% on top of what was saved)':'')+'.</li>'+
+   '<li>At <b>'+pct(o.r*100)+'</b> a year, $1 Student A saved at age '+o.aS+' grows to <b>$'+Math.pow(1+o.r,yA).toFixed(2)+'</b> by age '+o.end+'. $1 Student B saved at age '+o.bS+' grows to only <b>$'+Math.pow(1+o.r,yB).toFixed(2)+'</b>.</li></ul>'+
+   (win==='A'&&pA<pB?'Student A saved less but started earlier, so the money had more years to snowball.':win==='B'?'Student B saved more money, and here that beat the head start. Try a higher growth rate, or let Student A save a few more years!':'Starting early gives money extra years to snowball.');
+  t.hidden=false;if(win==='A')confetti();},reduce?0:2500);};
 // flips
 document.querySelectorAll('.flip').forEach(function(f){f.onclick=function(){f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!=='true');};});
 // rule of 72
