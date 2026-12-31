@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Million Dollar Challenge · claimitkids.com</title>
+<title>The Youngest Millionaire Game · claimitkids.com</title>
 <meta name="description" content="Trump Account vs. 529 plan vs. custodial account vs. Roth IRA, explained by students.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -112,17 +112,25 @@ input[type=range]{width:100%;height:44px;accent-color:#e02424}
 .agenote{background:#eaf7ff;border:2px dashed #141414;padding:8px 10px;font-weight:700;font-size:15px;margin:8px 0 0}
 .mil{background:#141414;color:#ffd84d;padding:6px 10px;font-weight:900;display:inline-block;margin:6px 0 0}
 </style>
+<style id="navfix">
+.nav,.topnav{display:flex!important;flex-wrap:nowrap!important;gap:3px!important;overflow-x:auto;margin:12px 0 0!important;padding:2px 0 6px 0;scrollbar-width:none;font-weight:900}
+.nav::-webkit-scrollbar,.topnav::-webkit-scrollbar{display:none}
+.nav a,.topnav a{flex:0 1 auto;font-size:clamp(10px,2.65vw,16px)!important;padding:3px 4px!important;letter-spacing:-.1px;border:2px solid #141414!important;background:#fff!important;color:#141414!important;text-decoration:none!important;box-shadow:2px 2px 0 #141414!important;white-space:nowrap}
+.nav a.red,.topnav a.red{background:#e02424!important;color:#fff!important}
+.nav a.blue,.topnav a.blue{background:#3a86ff!important;color:#fff!important}
+.nav a[aria-current],.topnav a[aria-current]{background:var(--yel,#ffd23f)!important;color:#141414!important}
+</style>
 </head>
 <body>
 <div class="wrap">
   <a class="tag" href="https://claimitkids.com/">Financial Literacy Awareness Project for trumpaccounts.gov<br>By the Kids, For the Kids</a>
-  <nav class="nav" aria-label="Pages"><a href="https://claimitkids.com/">🏠 Home</a><a href="learn.html">🧪 Money Lab</a><a href="compare.html">📊 Compare accounts</a><a href="pledges.html" style="background:#e02424;border:3px solid #141414;box-shadow:3px 3px 0 #141414;padding:2px 10px;text-decoration:none;color:#fff;font-weight:900;white-space:nowrap">🎁 Who pledged?</a> <a href="games.html" aria-current="page" data-goatcounter-click="nav-games" style="background:#3a86ff;border:3px solid #141414;box-shadow:3px 3px 0 #141414;padding:2px 10px;text-decoration:none;color:#fff;font-weight:900;white-space:nowrap">🎮 Financial Games</a><a href="faq.html">❓ FAQ</a><a href="about.html">💡 About us</a><a href="contact.html">✉️ Contact us</a></nav>
-  <p style="margin:18px 0 0;font-weight:900"><a href="games.html">🎮 Financial Games</a> › The Million Dollar Challenge</p>
-  <h1 style="margin-top:6px">The Million Dollar Challenge</h1>
+  <nav class="nav" aria-label="Pages"><a href="learn.html" data-goatcounter-click="nav-lab">Lab</a><a href="compare.html" data-goatcounter-click="nav-compare">Compare</a><a href="pledges.html" class="red" data-goatcounter-click="nav-pledges">Pledges</a><a href="games.html" class="blue" aria-current="page" data-goatcounter-click="nav-games">Games</a><a href="faq.html" data-goatcounter-click="nav-faq">FAQ</a><a href="about.html" data-goatcounter-click="nav-about">About</a><a href="contact.html" data-goatcounter-click="nav-contact">Contact</a></nav>
+  <p style="margin:18px 0 0;font-weight:900"><a href="games.html">🎮 Financial Games</a> › The Youngest Millionaire Game</p>
+  <h1 style="margin-top:6px">The Youngest Millionaire Game</h1>
   <p style="margin:0;font-weight:700">Pick your age, make 7 money choices, and find out how old you’ll be when you reach $1,000,000.</p>
 
 <div id="game">
-<svg id="jar" viewBox="0 30 360 350" role="img" aria-label="Your million dollar jar">
+<svg id="jar" viewBox="0 30 360 350" role="img" aria-label="Your millionaire jar">
 <circle cx="180" cy="190" r="172" fill="#ffd84a" opacity=".38"/>
 <rect x="0" y="352" width="360" height="48" rx="10" fill="#2a1245"/>
 <path d="M88 78Q62 96 62 130V318Q62 352 98 352H262Q298 352 298 318V130Q298 96 272 78Z" fill="#fff" opacity=".55"/>
@@ -214,7 +222,7 @@ const jar=()=>{const r=S==null?{at65:0}:sim(picks,7),v=r.at65,n=Math.min(60,Math
  if(d&&show){t.textContent=(d>0?'+':'\u2212')+short(Math.abs(d));t.setAttribute('fill',d>0?'#2bb673':'#e02424');t.classList.remove('pop');void t.getBBox();t.removeAttribute('opacity');t.classList.add('pop')}else{t.classList.remove('pop');t.setAttribute('opacity','0')}};
 const milLine=r=>r.mil?`\ud83c\udfc6 Millionaire at age ${r.mil}`:`Not a millionaire by 80 yet`;
 const draw=f=>{jar();const i=picks.length,c=$('card');
- if(S==null){const a=LAST&&LAST.a||12;c.innerHTML=`<div class="stp">The Million Dollar Challenge</div><h2 tabindex="-1">How old are you?</h2>${LAST?`<p class="last">\ud83d\udc4b Welcome back! Last time you started at age <b>${esc(LAST.a)}</b> and ${LAST.m?`became a millionaire at <b>${esc(LAST.m)}</b>`:'didn\u2019t reach $1M by 80'}.</p>`:''}<div class="agebox"><div class="agerow"><button id="minus" aria-label="Younger">\u2212</button><div class="agebig" id="agev">${a}</div><button id="plus" aria-label="Older">+</button></div><input id="ager" type="range" min="1" max="40" value="${a}" aria-label="Your age"></div><p class="agenote" id="agen"></p><button class="go" id="start">Start the challenge \u2192</button><p style="font-size:13px;margin-top:8px">Your age and picks stay on this device only. We never send them anywhere.</p>`;ageNote()}
+ if(S==null){const a=LAST&&LAST.a||12;c.innerHTML=`<div class="stp">The Youngest Millionaire Game</div><h2 tabindex="-1">How old are you?</h2>${LAST?`<p class="last">\ud83d\udc4b Welcome back! Last time you started at age <b>${esc(LAST.a)}</b> and ${LAST.m?`became a millionaire at <b>${esc(LAST.m)}</b>`:'didn\u2019t reach $1M by 80'}.</p>`:''}<div class="agebox"><div class="agerow"><button id="minus" aria-label="Younger">\u2212</button><div class="agebig" id="agev">${a}</div><button id="plus" aria-label="Older">+</button></div><input id="ager" type="range" min="1" max="40" value="${a}" aria-label="Your age"></div><p class="agenote" id="agen"></p><button class="go" id="start">Start the challenge \u2192</button><p style="font-size:13px;margin-top:8px">Your age and picks stay on this device only. We never send them anywhere.</p>`;ageNote()}
  else if(show){const k=i-1,r=C[k],o=opts(k)[picks[k]],w=who(k),bl=opts(k)[r.b][0],ok=picks[k]===r.b,pr=sim(picks,7);
   c.innerHTML=`<div class="stp">Age ${AG[k]} \u00b7 You chose</div><h2 tabindex="-1">${o[0]}</h2><p>${o[1]}</p><div class="say"><img src="${w[1]}" alt="${w[0]}"><div class="sb"><span>${w[0]}</span>${ok?'\u2b50 That\u2019s the best pick for growth! ':'Your choice is fine, but it\u2019s not the best for growth. The best is <b>\u201c'+bl+'\u201d</b>. '}${r.w}</div></div><div class="mil">${milLine(pr)}</div><button class="go" id="next">${i<7?'Next choice \u2192':'See my million \u2192'}</button>`}
  else if(i<7){const r=C[i],o=opts(i),lp=LAST&&LAST.a==S&&LAST.p&&LAST.p[i];
@@ -231,7 +239,7 @@ const fin=()=>{const r=sim(picks,g),b=sim(best,g),S0=S,A0=AG.slice();setAge(1);c
  $('b1').style.width=r.at65/m*100+'%';$('b2').style.width=b.at65/m*100+'%';$('b3').style.width=e.at65/m*100+'%';
  $('l3').parentNode.style.display=S===1?'none':'';$('gl').textContent=`If the stock index fund grows ${g}% a year`};
 const saveLast=()=>{if(saved)return;saved=true;const r=sim(picks,7);try{localStorage.setItem('ckmil',JSON.stringify({a:S,p:labelsOf(picks),m:r.mil}))}catch(x){}};
-const MSG='I just played The Million Dollar Challenge: can you become a millionaire? Try it! https://claimitkids.com/game.html\nKids under 18 can have a Trump Account. Learn how to claim one: https://claimitkids.com';
+const MSG='I just played The Youngest Millionaire Game: how young can you become a millionaire? Try it! https://claimitkids.com/game.html\nKids under 18 can have a Trump Account. Learn how to claim one: https://claimitkids.com';
 const copy=async()=>{try{await navigator.clipboard.writeText(MSG);$('said').textContent='Copied! Paste it into a text.'}catch{$('said').textContent='Copying is blocked here. Press and hold the message to copy it.'}};
 $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='minus'||b.id==='plus'){const r=$('ager');r.value=Math.min(40,Math.max(1,+r.value+(b.id==='plus'?1:-1)));ageNote();return}
@@ -239,7 +247,7 @@ $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(b.id==='sms'){if(navigator.share){navigator.share({text:MSG}).catch(()=>{})}else{location.href='sms:?&body='+encodeURIComponent(MSG)}return}
  if(b.id==='steps'){location.href='index.html#steps';return}
  if(b.id==='start'){shuffle();setAge(+$('ager').value);lastP=sim([],7).at65}
- else if(b.dataset.j!==undefined){picks.push(+b.dataset.j);show=true;try{window.goatcounter&&goatcounter.count&&picks.length===7&&goatcounter.count({path:'game-finished',title:'Finished The Million Dollar Challenge',event:true})}catch(x){}}
+ else if(b.dataset.j!==undefined){picks.push(+b.dataset.j);show=true;try{window.goatcounter&&goatcounter.count&&picks.length===7&&goatcounter.count({path:'game-finished',title:'Finished The Youngest Millionaire Game',event:true})}catch(x){}}
  else if(b.id==='next')show=false;
  else if(b.id==='again'||b.id==='newage'){try{LAST=JSON.parse(localStorage.getItem('ckmil'))}catch(x){}shuffle();picks=[];show=false;saved=false;if(b.id==='newage'){S=null}else{lastP=sim([],7).at65}}
  draw(true);const gm=$('game');if(gm.getBoundingClientRect().top<0||$('card').getBoundingClientRect().top<0)window.scrollTo({top:gm.getBoundingClientRect().top+scrollY-4,behavior:'smooth'})});

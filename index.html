@@ -238,6 +238,17 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 .optsw button{font:700 13px system-ui;padding:6px 10px;border-radius:6px;border:0;cursor:pointer;background:#fff}
 .optsw button.on{background:#ffd84d}
 </style>
+
+
+
+<style id="navfix">
+.nav,.topnav{display:flex!important;flex-wrap:nowrap!important;gap:3px!important;overflow-x:auto;margin:12px 0 0!important;padding:2px 0 6px 0;scrollbar-width:none;font-weight:900}
+.nav::-webkit-scrollbar,.topnav::-webkit-scrollbar{display:none}
+.nav a,.topnav a{flex:0 1 auto;font-size:clamp(10px,2.65vw,16px)!important;padding:3px 4px!important;letter-spacing:-.1px;border:2px solid #141414!important;background:#fff!important;color:#141414!important;text-decoration:none!important;box-shadow:2px 2px 0 #141414!important;white-space:nowrap}
+.nav a.red,.topnav a.red{background:#e02424!important;color:#fff!important}
+.nav a.blue,.topnav a.blue{background:#3a86ff!important;color:#fff!important}
+.nav a[aria-current],.topnav a[aria-current]{background:var(--yel,#ffd23f)!important;color:#141414!important}
+</style>
 </head>
 <body class="optAC">
 <aside class="rail l" aria-label="Our progress">
@@ -254,7 +265,7 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 <header class="wrap" style="padding-top:22px">
   <span class="tag">Financial Literacy Awareness Project for trumpaccounts.gov<br>By the Kids, For the Kids</span>
   <p style="margin:14px 0 0;font-weight:800;font-size:17px">A free, nonprofit, nonpartisan student project</p>
-  <nav class="topnav" aria-label="Pages"><a href="learn.html" data-goatcounter-click="nav-lab">🧪 Money Lab</a><a href="compare.html" data-goatcounter-click="nav-compare">📊 Compare accounts</a><a href="pledges.html" data-goatcounter-click="nav-pledges" style="background:#e02424;border:3px solid #141414;box-shadow:3px 3px 0 #141414;padding:2px 10px;text-decoration:none;color:#fff;font-weight:900;white-space:nowrap">🎁 Who pledged?</a> <a href="games.html" data-goatcounter-click="nav-games" style="background:#3a86ff;border:3px solid #141414;box-shadow:3px 3px 0 #141414;padding:2px 10px;text-decoration:none;color:#fff;font-weight:900;white-space:nowrap">🎮 Financial Games</a><a href="faq.html" data-goatcounter-click="nav-faq">❓ FAQ</a><a href="about.html" data-goatcounter-click="nav-about">💡 About us</a><a href="contact.html" data-goatcounter-click="nav-contact">✉️ Contact us</a></nav>
+  <nav class="topnav" aria-label="Pages"><a href="learn.html" data-goatcounter-click="nav-lab">Lab</a><a href="compare.html" data-goatcounter-click="nav-compare">Compare</a><a href="pledges.html" class="red" data-goatcounter-click="nav-pledges">Pledges</a><a href="games.html" class="blue" data-goatcounter-click="nav-games">Games</a><a href="faq.html" data-goatcounter-click="nav-faq">FAQ</a><a href="about.html" data-goatcounter-click="nav-about">About</a><a href="contact.html" data-goatcounter-click="nav-contact">Contact</a></nav>
   <div class="topstats" aria-label="Our progress">
     <a href="#together" class="ts" data-goatcounter-click="topstat-families" data-goatcounter-title="Top count: families"><span class="tn" id="topFam">19</span> families reached</a>
     <a href="#visitsH" class="ts" id="topVisitsW" style="display:none" data-goatcounter-click="topstat-visits" data-goatcounter-title="Top count: visits"><span class="tn" id="topVisits"></span> visits</a>
@@ -262,6 +273,186 @@ button.go{cursor:pointer;margin:0 auto 0 0}
 </header>
 
 <main>
+<!--MGAME-->
+<style>#mhome .wrap{max-width:1100px}
+#mhome #m_game{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 32px;align-items:start;margin-top:10px}
+@media(max-width:760px){#mhome #m_game{grid-template-columns:minmax(0,1fr);gap:10px}
+#mhome #m_jar{position:sticky;top:0;z-index:5;height:190px;max-height:none;background:var(--paper);border-bottom:4px solid #141414;padding:4px 0}}
+
+@media(max-width:760px){#mhome #m_jar{height:150px}
+#mhome #m_card{padding:14px}
+#mhome #m_card h2{font-size:26px;margin:2px 0 6px}
+#mhome #m_card p{font-size:15px;margin:0 0 6px}
+#mhome .say{margin:8px 0 4px}
+#mhome .say img{width:44px;height:44px}
+#mhome .say .sb{font-size:13px;padding:7px 11px}
+#mhome .talk{padding:8px 10px;margin:8px 0 2px;font-size:14px}
+#mhome .talk b{font-size:17px}
+#mhome #m_card button{min-height:46px;margin-top:8px;padding:9px 13px;font-size:16px}
+#mhome .ages{gap:8px}
+#mhome #m_card button.age{font-size:26px}
+#mhome #m_card h2.big{font-size:54px}}
+#mhome #m_card #m_next{position:sticky;bottom:10px;z-index:3}
+#mhome .last{background:#fff4c7;border:2px solid #141414;padding:6px 10px;font-weight:700}
+#mhome #m_card button.was{border-color:#3a86ff;box-shadow:4px 4px 0 #3a86ff}
+#mhome #m_card button em{display:inline-block;margin-left:8px;font-style:normal;font-size:12px;background:#3a86ff;color:#fff;padding:1px 7px;border-radius:10px;vertical-align:middle}
+#mhome #m_delta{font-family:Bangers,Impact,sans-serif;font-size:46px;paint-order:stroke fill;stroke:#141414;stroke-width:5px}
+#mhome .pop{animation:pop 1.6s ease-out both}
+@keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.6)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+#mhome #m_jar{display:block;width:100%;max-height:440px}
+#mhome .coin{animation:drop .5s ease-out both}
+@keyframes drop{from{transform:translateY(-120px);opacity:0}}
+#mhome #m_card{background:#fff;border:4px solid #141414;box-shadow:8px 8px 0 #141414;padding:clamp(16px,3vw,28px)}
+#mhome #m_card h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1px;font-size:clamp(28px,5vw,40px);line-height:1.05;margin:4px 0 12px;color:#141414;-webkit-text-stroke:0;text-shadow:none}
+#mhome #m_card p{font-weight:600;font-size:17px;margin:0 0 10px}
+#mhome .stp{font-weight:900;color:#e02424;text-transform:uppercase;font-size:14px;letter-spacing:.5px}
+#mhome #m_card button{display:block;justify-self:auto;width:100%;min-height:52px;text-align:left;font:800 17px/1.3 Nunito,system-ui,sans-serif;text-transform:none;letter-spacing:0;padding:12px 16px;margin-top:10px;border:3px solid #141414;box-shadow:4px 4px 0 #141414;background:#fff;color:#141414;cursor:pointer;border-radius:0}
+#mhome #m_card button.opt:hover,#mhome #m_card button.age:hover{background:#fff4c7}
+#mhome .ages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+#mhome #m_card button.age{text-align:center;margin:0;font-family:Bangers,sans-serif;font-weight:400;font-size:30px;letter-spacing:1px;padding:6px}
+#mhome #m_card button.go{background:#e02424;color:#fff;text-align:center;font-family:Bangers,sans-serif;font-size:22px;letter-spacing:1px;font-weight:400}
+#mhome #m_card button.plain{background:#fff;text-align:center}
+#mhome #m_card button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #141414}
+#mhome .say{display:flex;gap:10px;align-items:flex-end;margin:14px 0 6px}
+#mhome .say img{width:62px;height:62px;border-radius:50%;border:2px solid #222;flex:none}
+#mhome .say .sb{position:relative;background:#fffbe6;border:2px solid #333;border-radius:22px 22px 22px 4px;padding:10px 14px;font-family:'Comic Neue','Comic Sans MS','Chalkboard SE',Nunito,sans-serif;font-weight:700;text-transform:uppercase;font-size:15px;line-height:1.25}
+#mhome .say .sb span{display:block;font-family:Bangers,sans-serif;font-size:13px;letter-spacing:1px;color:#777;font-weight:400}
+#mhome .talk{background:#eaf7ff;border:2px dashed #141414;padding:12px 14px;margin:12px 0 4px;font-weight:700}
+#mhome .talk b{display:block;font-family:Bangers,sans-serif;font-weight:400;font-size:20px;letter-spacing:1px}
+#mhome #m_card h2.big{font-size:clamp(52px,11vw,84px);color:#ffd84d;-webkit-text-stroke:3px #141414;paint-order:stroke fill;margin:4px 0 8px}
+#mhome .bar{margin:12px 0}
+#mhome .bar b{font-weight:800}
+#mhome .bar i{display:block;height:24px;border:3px solid #141414;background:var(--yel);min-width:6px;margin-top:4px}
+#mhome .bar.best i{background:var(--green)}
+#mhome input[type=range]{width:100%;height:44px;accent-color:#e02424}
+#mhome #m_share{background:#fff4c7;border:3px solid #141414;padding:14px;margin:16px 0 6px}
+#mhome #m_share h3{font-family:Bangers,sans-serif;font-weight:400;font-size:24px;letter-spacing:1px;margin:0 0 6px}
+#mhome #m_msg{white-space:pre-line;overflow-wrap:anywhere;background:#fff;border:2px dashed #141414;padding:10px;font-weight:700}
+#mhome #m_said{font-weight:800;margin:6px 0 0}
+#mhome .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px;margin:40px 0 0}
+#mhome .guide h2{font-size:clamp(28px,5vw,38px);margin:0 0 10px}
+#mhome .guide li{margin-bottom:8px;font-weight:600}
+#mhome .agebox{text-align:center;margin:6px 0 4px}
+#mhome .agebig{font-family:Bangers,Impact,sans-serif;font-size:72px;line-height:1;color:#ffd84d;-webkit-text-stroke:3px #141414;paint-order:stroke fill}
+#mhome .agerow{display:grid;grid-template-columns:60px 1fr 60px;gap:10px;align-items:center}
+#mhome #m_card .agerow button{margin:0;text-align:center;font-family:Bangers,sans-serif;font-size:30px;font-weight:400;padding:0}
+#mhome .agenote{background:#eaf7ff;border:2px dashed #141414;padding:8px 10px;font-weight:700;font-size:15px;margin:8px 0 0}
+#mhome .mil{background:#141414;color:#ffd84d;padding:6px 10px;font-weight:900;display:inline-block;margin:6px 0 0}
+#mhome{margin-top:22px;margin-bottom:30px}#mhome .mh{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1px;font-size:clamp(34px,8vw,52px);line-height:1;color:#ffd84d;-webkit-text-stroke:2px #141414;paint-order:stroke fill;margin:0 0 6px}
+</style>
+<section id="mhome" class="wrap" aria-label="The Youngest Millionaire Game">
+<h2 class="mh">🏆 The Youngest Millionaire Game</h2>
+<p style="margin:0 0 4px;font-weight:700">How young can you become a millionaire? Pick your age and make 7 money choices. <a href="games.html">More Financial Games →</a></p>
+
+<div id="m_game">
+<svg id="m_jar" viewBox="0 30 360 350" role="img" aria-label="Your millionaire jar">
+<circle cx="180" cy="190" r="172" fill="#ffd84a" opacity=".38"/>
+<rect x="0" y="352" width="360" height="48" rx="10" fill="#2a1245"/>
+<path d="M88 78Q62 96 62 130V318Q62 352 98 352H262Q298 352 298 318V130Q298 96 272 78Z" fill="#fff" opacity=".55"/>
+<line x1="66" y1="180" x2="294" y2="180" stroke="#2bb673" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="180" y="172" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="18" fill="#1d8a52">$1,000,000 LINE</text>
+<g id="m_coins"></g>
+<path d="M88 78Q62 96 62 130V318Q62 352 98 352H262Q298 352 298 318V130Q298 96 272 78Z" fill="none" stroke="#141414" stroke-width="7"/>
+<path d="M82 140V300" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".75"/>
+<rect x="80" y="48" width="200" height="34" rx="9" fill="#e8405f" stroke="#141414" stroke-width="4"/><rect x="146" y="53" width="68" height="7" rx="3.5" fill="#6d0f27"/>
+<g transform="rotate(-3 180 220)"><rect x="100" y="186" width="160" height="70" rx="8" fill="#fff" stroke="#141414" stroke-width="4"/><text id="m_age" x="180" y="209" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#2a1245"></text><text id="m_bal" x="180" y="243" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32" fill="#2a1245"></text></g>
+<text id="m_delta" x="180" y="140" text-anchor="middle" opacity="0"></text>
+</svg>
+<section id="m_card" aria-live="polite"></section>
+</div>
+
+</section>
+<script>
+{
+const $=i=>document.getElementById('m_'+i);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const short=n=>{n=Math.round(n);const a=Math.abs(n);return a>=1e6?'$'+(n/1e6).toFixed(a>=1e7?1:2).replace(/\.?0+$/,'')+'M':a>=1e3?'$'+Math.round(n/1e3)+'K':'$'+n};
+let S=null,G=7;
+// --- the 7 choices. o(S) returns [label, what happened, effect(state)]
+const C=[
+{h:()=>S<18?'Your Trump Account':'Your first IRA',
+ q:()=>S<18?`You are ${S}. You have a Trump Account, and it must be in a low-cost US stock index fund until you turn 18. How much can your family add each year until you turn 18? (The limit is $5,000 a year, about $417 a month, through age 17.)${S<=1?' Born 2025\u20132028? The government may also put in $1,000.':''}`:`You are ${S}. You can open an IRA, but after 18 you can only add money you earn from a job. How much do you put in? (The 2026 limit is $7,500 a year.)`,
+ o:()=>S<18?[['Nothing extra','The account just sits with what it has.',s=>s.kid=0],['$25 a month ($300 a year)','Small, but it starts early.',s=>s.kid=300],['$100 a month ($1,200 a year)','A strong habit for a family.',s=>s.kid=1200],['The full $5,000 a year (about $417 a month)','Family and birthday gifts fill it to the limit every year through age 17.',s=>s.kid=5000]]
+ :[['Nothing for now','You keep all your pay to spend.',s=>s.ad=0],['$100 a month','$1,200 a year goes in.',s=>s.ad=1200],['$300 a month','$3,600 a year goes in.',s=>s.ad=3600],['The full $625 a month','You hit the $7,500 yearly limit.',s=>s.ad=7500]],
+ b:3,w:'Money added young has the most years to grow.',t:'Who could help add to a Trump Account?'},
+{h:()=>'The market drops 30%',q:()=>'Stock prices fall by almost a third. Everyone online is scared.',
+ o:()=>[['Sell everything and wait in cash','You locked in the 30% loss and missed the recovery.',s=>s.b*=0.7],['Stop adding money for 3 years','You miss 3 years of shares that were on sale.',s=>s.skip=3],['Do nothing different','Scary, but you keep everything you own. In this game prices recover.',s=>{}],['Keep adding, plus $500 extra','You bought shares cheap. When prices recover, that $500 is worth $650.',s=>s.b+=650]],
+ b:3,w:'A drop is a sale on shares. In the US, markets have always recovered over time, but nobody can promise when.',t:'Why is it hard to keep going when prices fall?'},
+{h:()=>S<18?'You turn 18: the money is yours':'Tempted to cash out',
+ q:()=>S<18?'Your Trump Account now follows traditional IRA rules, and it belongs to you. A friend says: take it out and buy a car!':'Your account has grown. A friend says: take it out and buy a car!',
+ o:()=>[['Take it all out','You pay income tax plus a 10% penalty (you are under 59\u00bd). The jar is empty.',s=>s.b=0],['Take out half','Half is gone, with tax and the 10% penalty on it.',s=>s.b*=0.5],['Take out $3,000 for a used car','About $3,000 is gone, plus tax and the 10% penalty, and it stops growing.',s=>s.b=Math.max(0,s.b-3000)],['Leave it growing','Nothing is taken. Every dollar keeps working for you.',s=>{}]],
+ b:3,w:'Before 59\u00bd you usually pay tax plus a 10% penalty to take money out, and you lose all its future growth.',t:'What could you do instead of cashing out for a car?'},
+{h:()=>'Now you choose the investment',q:()=>'After 18 the account is a traditional IRA, so you can pick almost any investment. What do you choose?',
+ o:()=>[['A savings account','Safe, about 3% a year. Slow growth.',s=>s.r=0.03],['Half stocks, half bonds','Steadier, about 5% a year.',s=>s.r=0.05],['A low-cost stock index fund','You own tiny parts of hundreds of companies. About '+G+'% a year in this game, with ups and downs.',s=>s.r=G/100],['One \u201chot\u201d stock a video hyped','It crashed. You lost half, then moved to an index fund.',s=>{s.b*=0.5;s.r=G/100}]],
+ b:2,w:'For money you won\u2019t touch for decades, a low-cost stock index fund has grown the most over long periods. It can drop in some years, so it\u2019s not for money you need soon.',t:'Why is one stock riskier than hundreds?'},
+{h:()=>'Your first full-time job',q:()=>'You earn a paycheck now, so you can add to your IRA. How much goes in each year?',
+ o:()=>[['Nothing','You spend it all for now.',s=>s.ad=0],['$100 a month','$1,200 a year.',s=>s.ad=1200],['$300 a month','$3,600 a year.',s=>s.ad=3600],['The full $625 a month','The $7,500 limit. Set it to move on payday.',s=>s.ad=7500]],
+ b:3,w:'Set it to move automatically on payday so you never miss it.',t:'What could you skip to save $100 a month?'},
+{h:()=>'Watch the fees',q:()=>'Two funds hold almost the same stocks. One charges much more each year.',
+ o:()=>[['A fund that charges 1.5% a year','That fee comes out every year, even in bad years.',s=>s.f=0.015],['A fund that charges 1% a year','A big chunk of your growth goes to the fund every year.',s=>s.f=0.01],['A fund that charges 0.5% a year','Better, but still adds up.',s=>s.f=0.005],['An index fund that charges 0.05% a year','Almost nothing is taken. More stays growing.',s=>s.f=0.0005]],
+ b:3,w:'Over 40 years, a 1.5% fee can eat hundreds of thousands of dollars. (Before 18, Trump Account funds can\u2019t charge more than 0.10%.)',t:'Why does a small fee matter so much over many years?'},
+{h:()=>'Free money at work',q:()=>'Your job pays $50,000 and offers a 401(k). It adds 3% of your pay if you put in 3%.',
+ o:()=>[['Skip the 401(k)','You leave the free match on the table.',s=>s.k=0],['Put in 1%','You add $500 and your job adds $500. You miss part of the match.',s=>s.k=1000],['Put in 3% and get the match','You add $1,500 and your job adds $1,500 a year.',s=>s.k=3000],['Put in 10% and get the match','You add $5,000 and your job adds $1,500 a year.',s=>s.k=6500]],
+ b:3,w:'The match is free money. Saving more on top makes you a millionaire years sooner.',t:'Why do companies offer a match?'}];
+const MIN=[0,0,18,18,22,22,25];
+let AG=[];
+const setAge=x=>{S=x;AG=[];let a=x;MIN.forEach((m,i)=>{a=i===0?x:Math.max(i===3||i===5?a:a+1,m);AG.push(a)})};
+const opts=i=>C[i].o();
+// simulate to age 80; returns balances by age and the age you hit $1M
+const sim=(p,g)=>{G=g;const s={b:S<=1?1000:0,r:g/100,f:0.001,kid:0,ad:0,k:0,skip:0};const by={};let mil=null;
+ for(let age=S;age<80;age++){p.forEach((j,i)=>{if(AG[i]===age)opts(i)[j][2](s)});
+  if(s.skip>0)s.skip--;else s.b+=age<18?s.kid:s.ad+s.k;
+  s.b*=1+s.r-s.f;s.b=Math.max(0,s.b);by[age+1]=s.b;if(mil==null&&s.b>=1e6)mil=age+1}
+ const r={by,mil,at65:by[65]||0};G=7;return r};
+const nowBal=(p,i)=>{const r=sim(p,7);return r.by[AG[i]]||(S<=1?1000:0)};
+let picks=[],show=false,g=7,saved=false,lastP=0;
+let LAST=null;try{LAST=JSON.parse(localStorage.getItem('ckmil'))}catch(x){}
+const labelsOf=p=>p.map((j,i)=>opts(i)[j][0]);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const best=C.map(x=>x.b);
+let ORD=[];const shuffle=()=>{ORD=C.map(()=>{const a=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})};shuffle();
+const who=i=>i%2?['Maya','img/av-maya.jpg']:['Leo','img/av-leo.jpg'];
+const jar=()=>{const r=S==null?{at65:0}:sim(picks,7),v=r.at65,n=Math.min(60,Math.round(v/1e6*48)),old=$('coins').childElementCount;
+ $('age').textContent=S==null?'Your age?':'On track at 65:';$('bal').textContent=S==null?'$0':short(v);
+ let h='';for(let i=0;i<n;i++){const row=Math.floor(i/6),x=90+(i%6)*34+(row%2?9:0),y=332-row*20;h+=`<g class="${i>=old?'coin':''}" style="animation-delay:${Math.max(0,i-old)*20}ms"><ellipse cx="${x}" cy="${y+4}" rx="19" ry="12" fill="#b86e00"/><ellipse cx="${x}" cy="${y}" rx="19" ry="12" fill="#ffc21a"/><ellipse cx="${x-2}" cy="${y-1}" rx="11" ry="6" fill="#ffe27a"/></g>`}
+ $('coins').innerHTML=h;const d=Math.round(v-lastP);lastP=v;const t=$('delta');
+ if(d&&show){t.textContent=(d>0?'+':'\u2212')+short(Math.abs(d));t.setAttribute('fill',d>0?'#2bb673':'#e02424');t.classList.remove('pop');void t.getBBox();t.removeAttribute('opacity');t.classList.add('pop')}else{t.classList.remove('pop');t.setAttribute('opacity','0')}};
+const milLine=r=>r.mil?`\ud83c\udfc6 Millionaire at age ${r.mil}`:`Not a millionaire by 80 yet`;
+const draw=f=>{jar();const i=picks.length,c=$('card');
+ if(S==null){const a=LAST&&LAST.a||12;c.innerHTML=`<div class="stp">The Youngest Millionaire Game</div><h2 tabindex="-1">How old are you?</h2>${LAST?`<p class="last">\ud83d\udc4b Welcome back! Last time you started at age <b>${esc(LAST.a)}</b> and ${LAST.m?`became a millionaire at <b>${esc(LAST.m)}</b>`:'didn\u2019t reach $1M by 80'}.</p>`:''}<div class="agebox"><div class="agerow"><button id="m_minus" aria-label="Younger">\u2212</button><div class="agebig" id="m_agev">${a}</div><button id="m_plus" aria-label="Older">+</button></div><input id="m_ager" type="range" min="1" max="40" value="${a}" aria-label="Your age"></div><p class="agenote" id="m_agen"></p><button class="go" id="m_start">Start the challenge \u2192</button><p style="font-size:13px;margin-top:8px">Your age and picks stay on this device only. We never send them anywhere.</p>`;ageNote()}
+ else if(show){const k=i-1,r=C[k],o=opts(k)[picks[k]],w=who(k),bl=opts(k)[r.b][0],ok=picks[k]===r.b,pr=sim(picks,7);
+  c.innerHTML=`<div class="stp">Age ${AG[k]} \u00b7 You chose</div><h2 tabindex="-1">${o[0]}</h2><p>${o[1]}</p><div class="say"><img src="${w[1]}" alt="${w[0]}"><div class="sb"><span>${w[0]}</span>${ok?'\u2b50 That\u2019s the best pick for growth! ':'Your choice is fine, but it\u2019s not the best for growth. The best is <b>\u201c'+bl+'\u201d</b>. '}${r.w}</div></div><div class="mil">${milLine(pr)}</div><button class="go" id="m_next">${i<7?'Next choice \u2192':'See my million \u2192'}</button>`}
+ else if(i<7){const r=C[i],o=opts(i),lp=LAST&&LAST.a==S&&LAST.p&&LAST.p[i];
+  c.innerHTML=`<div class="stp">Choice ${i+1} of 7 \u00b7 age ${AG[i]}</div><h2 tabindex="-1">${r.h()}</h2><p>${r.q()}</p>${ORD[i].map(j=>{const x=o[j];return `<button class="opt${lp===x[0]?' was':''}" data-j="${j}">${x[0]}${lp===x[0]?'<em>Last time</em>':''}</button>`}).join('')}${lp?`<p class="last">Last time you picked: <b>${esc(lp)}</b></p>`:''}`}
+ else{c.innerHTML=`<div class="stp">Started at age ${S}</div><h2 tabindex="-1" class="big" id="m_tot"></h2><p id="m_sum"></p><p class="last" id="m_diff"></p>${LAST&&!saved?`<p class="last">Last time: ${LAST.m?'millionaire at '+esc(LAST.m):'no $1M by 80'}.</p>`:''}<div class="bar"><b id="m_l1"></b><i id="m_b1"></i></div><div class="bar best"><b id="m_l2"></b><i id="m_b2"></i></div><div class="bar best" style="opacity:.85"><b id="m_l3"></b><i id="m_b3"></i></div><label for="m_g"><b id="m_gl"></b></label><input id="m_g" type="range" min="4" max="10" step="1" value="${g}"><div class="say"><img src="img/av-maya.jpg" alt="Maya"><div class="sb"><span>Maya</span>The secret is time. A Trump Account starts the clock at birth, so claim it early!</div></div><div id="m_share"><h3>Pass it on!</h3><p>Send the game to a friend so they can try it too.</p><p id="m_msg"></p><button class="go" id="m_copy">Copy the message</button><button class="plain" id="m_sms">\ud83d\udcf1 Text it</button><p id="m_said" role="status"></p></div><button class="go" id="m_again">Play again</button><button class="plain" id="m_newage">Change my age</button><button class="plain" id="m_steps">See how a parent claims a Trump Account (10 steps)</button>`;fin();$('msg').textContent=MSG;saveLast()}
+ if(f)c.querySelector('h2').focus({preventScroll:true})};
+const ageNote=()=>{const a=+$('ager').value;$('agev').textContent=a;$('agen').textContent=a<18?`At ${a} you have a Trump Account. It turns into a traditional IRA at 18.${a<=1?' Born 2025\u20132028? The government may add $1,000.':''}`:`At ${a} you start with an IRA. You can add money you earn from a job.`};
+const fin=()=>{const r=sim(picks,g),b=sim(best,g),S0=S,A0=AG.slice();setAge(1);const e=sim(best,g);setAge(S0);
+ $('tot').textContent=r.mil?`$1M at ${r.mil}!`:short(r.at65);
+ $('sum').textContent=r.mil?`You became a millionaire ${r.mil-S} years after you started. `+(r.mil<=b.mil?`That\u2019s the fastest possible from age ${S}! \u2b50`:''):`At 65 you would have ${usd(r.at65)}. Play again and try the best picks!`;
+ const dd=b.at65-r.at65;$('diff').innerHTML=dd<1?`\u2b50 You picked the best option every time! Your retirement account at 65: <b>${usd(r.at65)}</b>.`:`If you had picked the best options, your retirement account at 65 would be <b>${usd(b.at65)}</b> instead of <b>${usd(r.at65)}</b>. That\u2019s <b>${usd(dd)} more</b>`+(b.mil?(r.mil?`, and you\u2019d be a millionaire ${r.mil-b.mil} years sooner (age ${b.mil}).`:`, and you\u2019d be a millionaire at age ${b.mil}.`):'.');
+ const m=Math.max(r.at65,b.at65,e.at65,1);
+ $('l1').textContent=`Your path at 65: ${short(r.at65)}`;$('l2').textContent=`Best path from age ${S}: ${short(b.at65)}${b.mil?' (\ud83c\udfc6 at '+b.mil+')':''}`;$('l3').textContent=`Best path from age 1: ${short(e.at65)}${e.mil?' (\ud83c\udfc6 at '+e.mil+')':''}`;
+ $('b1').style.width=r.at65/m*100+'%';$('b2').style.width=b.at65/m*100+'%';$('b3').style.width=e.at65/m*100+'%';
+ $('l3').parentNode.style.display=S===1?'none':'';$('gl').textContent=`If the stock index fund grows ${g}% a year`};
+const saveLast=()=>{if(saved)return;saved=true;const r=sim(picks,7);try{localStorage.setItem('ckmil',JSON.stringify({a:S,p:labelsOf(picks),m:r.mil}))}catch(x){}};
+const MSG='I just played The Youngest Millionaire Game: how young can you become a millionaire? Try it! https://claimitkids.com/game.html\nKids under 18 can have a Trump Account. Learn how to claim one: https://claimitkids.com';
+const copy=async()=>{try{await navigator.clipboard.writeText(MSG);$('said').textContent='Copied! Paste it into a text.'}catch{$('said').textContent='Copying is blocked here. Press and hold the message to copy it.'}};
+$('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='m_minus'||b.id==='m_plus'){const r=$('ager');r.value=Math.min(40,Math.max(1,+r.value+(b.id==='m_plus'?1:-1)));ageNote();return}
+ if(b.id==='m_copy'){copy();return}
+ if(b.id==='m_sms'){if(navigator.share){navigator.share({text:MSG}).catch(()=>{})}else{location.href='sms:?&body='+encodeURIComponent(MSG)}return}
+ if(b.id==='m_steps'){location.href='index.html#steps';return}
+ if(b.id==='m_start'){shuffle();setAge(+$('ager').value);lastP=sim([],7).at65}
+ else if(b.dataset.j!==undefined){picks.push(+b.dataset.j);show=true;try{window.goatcounter&&goatcounter.count&&picks.length===7&&goatcounter.count({path:'game-finished',title:'Finished The Youngest Millionaire Game',event:true})}catch(x){}}
+ else if(b.id==='m_next')show=false;
+ else if(b.id==='m_again'||b.id==='m_newage'){try{LAST=JSON.parse(localStorage.getItem('ckmil'))}catch(x){}shuffle();picks=[];show=false;saved=false;if(b.id==='m_newage'){S=null}else{lastP=sim([],7).at65}}
+ draw(true);const gm=$('game');if(gm.getBoundingClientRect().top<0||$('card').getBoundingClientRect().top<0)window.scrollTo({top:gm.getBoundingClientRect().top+scrollY-4,behavior:'smooth'})});
+$('card').addEventListener('input',e=>{if(e.target.id==='m_g'){g=+e.target.value;fin()}if(e.target.id==='m_ager')ageNote()});
+draw();
+}
+</script>
+<!--/MGAME-->
 <div class="wt l"><figure><img src="img/p1-kitchen.jpg" style="object-position:50% 70%;position:relative" alt="Leo talks to his mom in the kitchen" loading="lazy"><div class="bub up" style="right:-6%;width:62%">Mom! Did you know most kids under 18 already have a Trump Account?</div></figure></div>
 <div class="wt r"><figure><img src="img/p2-mom.jpg" style="object-position:50% 30%;position:relative" alt="Mom looks surprised" loading="lazy"><div class="bub up" style="left:-8%;width:38%">Really?</div><div class="bub up" style="right:-4%;width:58%">Then why is yours just sitting there?</div><div class="bub dn" style="left:-10%;width:64%">Because a parent has to claim it. And it's free!</div><span class="sfx" style="left:6%;top:38%">?!</span></figure></div>
 <section class="wrap hero">

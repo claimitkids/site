@@ -75,18 +75,29 @@ details.q .a p{margin:0 0 10px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tags span{background:#fff4c7;border:2px solid #141414;padding:0 8px;font-size:13px;font-weight:800}
 @media(max-width:520px){.gcard{grid-template-columns:1fr}.gcard svg{width:90px}}
 </style>
+
+
+
+<style id="navfix">
+.nav,.topnav{display:flex!important;flex-wrap:nowrap!important;gap:3px!important;overflow-x:auto;margin:12px 0 0!important;padding:2px 0 6px 0;scrollbar-width:none;font-weight:900}
+.nav::-webkit-scrollbar,.topnav::-webkit-scrollbar{display:none}
+.nav a,.topnav a{flex:0 1 auto;font-size:clamp(10px,2.65vw,16px)!important;padding:3px 4px!important;letter-spacing:-.1px;border:2px solid #141414!important;background:#fff!important;color:#141414!important;text-decoration:none!important;box-shadow:2px 2px 0 #141414!important;white-space:nowrap}
+.nav a.red,.topnav a.red{background:#e02424!important;color:#fff!important}
+.nav a.blue,.topnav a.blue{background:#3a86ff!important;color:#fff!important}
+.nav a[aria-current],.topnav a[aria-current]{background:var(--yel,#ffd23f)!important;color:#141414!important}
+</style>
 </head>
 <body>
 <div class="wrap">
   <a class="tag" href="https://claimitkids.com/">Financial Literacy Awareness Project for trumpaccounts.gov<br>By the Kids, For the Kids</a>
-  <nav class="nav" aria-label="Pages"><a href="https://claimitkids.com/">🏠 Home</a><a href="learn.html">🧪 Money Lab</a><a href="compare.html">📊 Compare accounts</a><a href="pledges.html" style="background:#e02424;border:3px solid #141414;box-shadow:3px 3px 0 #141414;padding:2px 10px;text-decoration:none;color:#fff;font-weight:900;white-space:nowrap">🎁 Who pledged?</a> <a href="games.html" aria-current="page" data-goatcounter-click="nav-games" style="background:#3a86ff;border:3px solid #141414;box-shadow:3px 3px 0 #141414;padding:2px 10px;text-decoration:none;color:#fff;font-weight:900;white-space:nowrap">🎮 Financial Games</a><a href="faq.html">❓ FAQ</a><a href="about.html">💡 About us</a><a href="contact.html">✉️ Contact us</a></nav>
+  <nav class="nav" aria-label="Pages"><a href="learn.html" data-goatcounter-click="nav-lab">Lab</a><a href="compare.html" data-goatcounter-click="nav-compare">Compare</a><a href="pledges.html" class="red" data-goatcounter-click="nav-pledges">Pledges</a><a href="games.html" class="blue" aria-current="page" data-goatcounter-click="nav-games">Games</a><a href="faq.html" data-goatcounter-click="nav-faq">FAQ</a><a href="about.html" data-goatcounter-click="nav-about">About</a><a href="contact.html" data-goatcounter-click="nav-contact">Contact</a></nav>
   <h1>Financial Games</h1>
   <p style="margin:0;font-weight:700">Learn money skills by playing. No sign-up, no names, no scores sent anywhere.</p>
   <a class="gcard" href="game.html" data-goatcounter-click="games-million">
     <svg viewBox="60 40 240 320" width="120" aria-hidden="true"><path d="M88 78Q62 96 62 130V318Q62 352 98 352H262Q298 352 298 318V130Q298 96 272 78Z" fill="#fff8e0" stroke="#141414" stroke-width="8"/><rect x="80" y="48" width="200" height="34" rx="9" fill="#e8405f" stroke="#141414" stroke-width="5"/><ellipse cx="100" cy="325" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="140" cy="325" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="180" cy="325" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="220" cy="325" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="260" cy="325" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="100" cy="299" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="140" cy="299" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="180" cy="299" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="220" cy="299" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="260" cy="299" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="100" cy="273" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="140" cy="273" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/><ellipse cx="180" cy="273" rx="20" ry="13" fill="#ffc21a" stroke="#b86e00" stroke-width="3"/></svg>
-    <div><h2>The Million Dollar Challenge</h2>
+    <div><h2>🏆 The Youngest Millionaire Game</h2>
     <div class="tags"><span>Start at any age 1–40</span><span>7 choices</span><span>About 10 minutes</span></div>
-    <p>Can you become a millionaire? Pick your age, make 7 money choices, and Leo and Maya show the best pick for growth. Find out the age you reach $1,000,000, from a Trump Account to an IRA.</p>
+    <p>How young can you become a millionaire? Pick your age, make 7 money choices, and Leo and Maya show the best pick for growth. Find out the age you reach $1,000,000, from a Trump Account to an IRA.</p>
     <span class="play">Play now →</span></div>
   </a>
   <div class="gcard soon"><div style="font-size:64px;text-align:center">🧩</div><div><h2>More games coming soon</h2><p>Have an idea for a money game? Tell us on the <a href="contact.html">contact page</a>.</p></div></div>
